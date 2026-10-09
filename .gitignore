@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+src/bin/
+src/obj/
+build/
+dist/
+*.spec
+.venv/
