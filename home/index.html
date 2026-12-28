@@ -1,0 +1,139 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111210"><meta name="robots" content="noindex"><title>Наш дом · А + П</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111210;color:#f6eee0;font:16px/1.5 system-ui;--gold:#e5c28a;--pink:#edb3bc;--line:#393831;color-scheme:dark}header,main,footer{max-width:1060px;margin:auto;padding:20px clamp(16px,4vw,48px)}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font:22px Georgia;color:var(--gold)}small,.tag{font:12px/1.5 system-ui;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}.tag{color:var(--pink)}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(38px,6vw,68px)/1.07 Georgia;letter-spacing:-.03em}h2{font-size:clamp(29px,4vw,46px);margin:10px 0}h3{font-size:17px;margin:26px 0 11px;font-weight:500}p,.muted{color:#bcb8ae;font-size:14px}button,input,textarea,select{font:inherit;color:inherit;padding:12px 15px;border:1px solid var(--line);border-radius:11px;background:#1a1b18;max-width:100%}button{cursor:pointer;transition:background .2s,border .2s;min-height:44px;font-size:14px}button:hover{border-color:var(--gold)}button:active{scale:.98}button.on,.primary{background:#e5c28a;color:#211a11;border-color:#e5c28a}.primary{font-weight:600}.chips{display:flex;gap:8px;flex-wrap:wrap}.opt{text-align:left;flex:1 0 auto;max-width:100%}.opt.on{background:#30291f;color:#f5d399;border-color:#b6945d}.opt.on:before{content:'✓ ';color:var(--pink)}input,textarea{width:100%;margin-top:9px;font-size:16px}textarea{min-height:86px}input:focus,textarea:focus{outline:1px solid var(--gold)}#hero{position:relative;overflow:hidden;border:1px solid #494336;background:#1c1c19;border-radius:20px;min-height:285px;padding:34px;display:grid;align-content:center;gap:14px}#hero svg{position:absolute;width:62%;height:100%;right:0;bottom:0}#hero>*:not(svg){position:relative;max-width:44%}nav{display:flex;overflow:auto;gap:6px;margin:22px 0;scrollbar-width:none;padding-bottom:8px}nav button{white-space:nowrap;border:none;background:transparent;color:#cac3b7}#body{min-height:320px;animation:rise .35s ease}section{padding:18px 0;border-top:1px solid var(--line)}.panel{background:#191a17;border:1px solid var(--line);border-radius:16px;padding:16px;margin:15px 0}footer{position:sticky;bottom:0;background:#111210f5;border-top:1px solid var(--line);padding-bottom:max(16px,env(safe-area-inset-bottom));z-index:4}.draw{display:block;width:100%;max-height:520px;user-select:none}.draw g[data-id]{cursor:grab;touch-action:none}.warn{color:var(--pink);margin:10px 0}#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--pink);color:#28151a;padding:12px;border-radius:10px;display:none;z-index:7;width:max-content;max-width:92vw}.summary{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.summary b{color:var(--gold);font-weight:500}details{margin-top:18px}summary{cursor:pointer;color:var(--gold)}.hint{color:var(--pink);font-size:13px}.layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.layouts button{padding:12px}.layouts svg{display:block;margin:10px auto;width:100%;max-height:190px}.layouts .on{background:#352e25;color:var(--gold)}@keyframes rise{from{transform:translateY(8px);opacity:0}}
+@media(max-width:670px){header{padding-bottom:0}#hero{padding:20px 19px 172px;gap:8px}#hero svg{width:100%;height:180px}#hero>*:not(svg){max-width:100%}.layouts{grid-template-columns:1fr}.opt{padding:11px 12px}.panel{padding:10px}#hero h1{font-size:39px}nav{margin:14px 0}main{padding-bottom:10px}}@media print{body{background:white;color:black}header,nav,footer,button,textarea,#hero,.noPrint,#toast{display:none!important}.summary b,h2,.tag,p,small{color:black}.panel{background:white;break-inside:avoid}svg{print-color-adjust:exact}section{break-inside:avoid}}
+</style>
+<header><span>А <i style="color:#e9a7b5">♡</i> П</span><button id="result">Мой проект</button></header>
+<main><div id="hero">
+<svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1c1c19"/><stop offset=".65" stop-color="#966e65"/><stop offset="1" stop-color="#d8a777"/></linearGradient><linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#8f5634"/><stop offset=".5" stop-color="#edbd79"/><stop offset="1" stop-color="#63482e"/></linearGradient><linearGradient id="fade"><stop stop-color="#1c1c19"/><stop offset=".34" stop-color="#1c1c19" stop-opacity="0"/></linearGradient><g id="tree"><path d="M0 0V-115M-22-35L0-85 21-35 12-36 35-6H-35Z" fill="#141817" stroke="#171a16"/><path d="M0-104L-17-56H17Z" fill="#141817"/></g></defs>
+<path fill="url(#sky)" d="M0 0H600V280H0Z"/><circle cx="412" cy="111" r="52" fill="#ffd7a3"/><path fill="#604e47" d="M0 164L134 64 278 167 370 135 450 175 600 65V265H0"/><path fill="#35352e" d="M0 188L190 124 330 196 600 113V268H0"/>
+<path fill="#141817" d="M0 248H600V320H0Z"/><use href="#tree" transform="translate(126 249) scale(1.7)"/><use href="#tree" transform="translate(552 250) scale(2.1)"/><use href="#tree" transform="translate(500 241) scale(1.2)"/>
+<path fill="#23231e" stroke="#b8996a" d="M173 238V152L277 77 380 152V238Z"/><path fill="url(#glass)" stroke="#141511" stroke-width="5" d="M199 236V161L277 102 355 161V236Z"/><path stroke="#26231d" stroke-width="5" d="M277 102V239M235 134V239M318 134V239M195 166H360"/><path fill="#151713" stroke="#d4b989" d="M152 159L277 66 406 159 393 163 277 80 165 163Z"/><path fill="#272720" stroke="#b89b6d" d="M342 237V162H505V237"/><path fill="url(#glass)" d="M357 176H484V233H357Z"/><path stroke="#242118" stroke-width="5" d="M385 175V235M419 175V235M451 175V235"/><path stroke="#e1bb84" stroke-width="2" d="M330 164H517M148 239H528M170 245H495"/><path fill="#383833" d="M0 263Q313 252 600 263V320H0Z"/><path d="M180 268H465M244 274H397M285 282H481M204 292H325M374 298H400" stroke="#ba9368"/><path fill="url(#fade)" d="M0 0H600V320H0Z"/></svg>
+<small>Артём и Полина</small><h1>Наш будущий дом</h1><p>Поля, представь обычное утро у нас дома. Что ты видишь из окна? Давай начнём с этого.</p></div>
+<nav id="tabs"></nav><div id="body"></div></main><footer><button id="prev">Назад</button><span id="status" class="muted"></span><button id="next" class="primary">Дальше</button></footer><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pages=[
+['Место','Где мы просыпаемся?','Выбирай по ощущениям. Любой вопрос можно пропустить или дополнить.',
+['region','Страна, регион или город','Подмосковье|Москва|Краснодарский край|Крым|Таиланд|Италия|Испания'],
+['where','Где именно стоит дом?','На берегу реки|У озера|У моря|На опушке леса|В горах|Среди полей|На окраине города|В черте города|В деревне|В коттеджном посёлке|На острове',1],
+['view','Что видно из спальни?','Вода|Лес|Горы|Огни города|Наш сад|Внутренний двор|Рассвет|Закат',1],
+['near','Какие у нас соседи?','Друзья рядом|Соседи за живой изгородью|Дома далеко друг от друга|Никого в поле зрения'],
+['city','Дорога до города','Пешком|До 15 минут|До получаса|До часа|Расстояние неважно'],
+['need','Что обязательно поблизости?','Магазины|Школа и садик|Больница|Пляж|Кафе|Парк|Спортзал|Общественный транспорт|Аэропорт|Родители',1],
+['weather','Какой климат?','Тепло круглый год|Четыре сезона|Мягкая зима|Снег и морозы|Прохладное лето',1]],
+['Участок','Наш кусочек земли','Размер и форма меняют схему двора. Одна сотка — 100 м².',
+['size','Площадь в сотках','6|8|10|12|15|20|25|30|50|100'],
+['shape','Форма','Квадрат|Прямоугольник|Узкий и длинный|Широкий фасад'],
+['terrain','Рельеф','Ровный|Лёгкий уклон|Холм с видом|Террасы на склоне|Спуск к воде'],
+['wild','Что уже есть на земле?','Сосны|Берёзы|Старый дуб|Фруктовые деревья|Ручей|Свой выход к воде|Чистая поляна',1],
+['border','Границы и приватность','Без забора|Живая изгородь|Камень|Дерево|Металл|Высокий глухой забор|Панорамный забор',1],
+['gate','Въезд','С юга|С севера|С запада|С востока'],
+['land','Как выглядит сад?','Дикий лес|Аккуратный газон|Японский сад|Розы и гортензии|Средиземноморский дворик|Плодовый сад|Минимум ухода',1],
+['service','Коммуникации','Газ|Электричество|Центральная вода|Скважина|Канализация|Оптоволокно|Резервное питание',1]],
+['Дом','Как выглядит дом?','Площадь считаем по всем этажам вместе. На участке показываем примерное пятно застройки.',
+['style','Архитектура','Современный минимализм|Барнхаус|Шале|Скандинавский|Классическая усадьба|Средиземноморская вилла|Фахверк|Лофт|Хай-тек'],
+['area','Площадь дома, м²','80|100|120|150|180|200|250|300|400'],
+['floors','Этажи','1|2|3'],
+['wall','Фасад','Белая штукатурка|Панорамное стекло|Светлый камень|Тёмный кирпич|Дерево|Бетон|Металл',1],
+['roof','Крыша','Плоская|Двускатная|Четырёхскатная|С террасой|С мансардой'],
+['features','Особенности','Второй свет|Камин|Окна в пол|Угловое остекление|Балкон|Выход из спальни в сад|Внутренний двор|Зимний сад|Умный дом|Тёплый пол',1]],
+['Планировка','Внутри дома','Выбери основу, а потом поменяй назначение комнат. Схемы условные, стены и лестницы в расчёт не входят.',
+['layout','Расположение комнат','Общее пространство|Два крыла|Отдельная кухня'],
+['extras','Что ещё хочется?','Гардеробная при спальне|Своя ванная|Кухня с островом|Кладовая|Постирочная|Гостевой санузел|Большая прихожая|Выход на террасу|Кинотеатр|Игровая|Библиотека',1]],
+['Двор','Расставь всё на участке','Добавляй объекты и двигай их пальцем по схеме. Север сверху. Красная рамка показывает пересечение или нехватку места.'],
+['Интерьер','Каким будет наш уют?','Выбери атмосферу и детали, которые сделают дом нашим.',
+['inside','Стиль','Тёплый минимализм|Джапанди|Неоклассика|Скандинавский|Лофт|Арт-деко|Прованс|Современный люкс',1],
+['color','Палитра','Молочный|Песочный|Шоколадный|Чёрный|Золотой|Пудровый|Оливковый|Терракотовый|Графитовый',1],
+['finish','Материалы','Дуб|Орех|Мрамор|Микроцемент|Лён|Бархат|Латунь|Стекло',1],
+['bath','Ванная','Отдельно стоящая ванна|Душ без порога|Две раковины|Окно в сад|Джакузи|Зеркало с подсветкой',1],
+['kitchen','Кухня','Барная стойка|Большой стол|Кофейный уголок|Скрытая техника|Мойка у окна|Винный шкаф',1],
+['light','Освещение','Много солнца|Тёплый рассеянный свет|Скрытая подсветка|Большие люстры|Свечи|Гирлянды на улице',1]],
+['Гараж','На чём будем ездить?','Можно выбрать несколько моделей или вписать конкретную комплектацию.',
+['hers','Машина Поли','BMW X6|Porsche Cayenne|Mercedes G-Class|MINI Cooper|Range Rover Sport|Audi A5|Toyota Land Cruiser|Lexus RX|Не нужна',1],
+['his','Машина Артёма','BMW 530xi E60|BMW M5 F90|BMW X5 M|Porsche 911|Mercedes-AMG GT|Audi RS6|Не нужна',1],
+['vehicles','Что ещё в гараже?','Супермото|Квадроцикл|Велосипеды|Скутер|Гидроцикл|Лодка|Дом на колёсах',1],
+['parking','Хранение и уход','Тёплый гараж|Гараж с выходом в дом|Навес|Собственная мастерская|Подъёмник|Мойка|Зарядка электромобиля',1]],
+['Мечты','А что самое важное?','Здесь можно описать то, чего нет в списках.',
+['priority','Без чего ты не представляешь наш дом?',''],['avoid','Чего точно не должно быть?',''],['morning','Как проходит наш идеальный выходной?',''],['secret','Что хочешь сказать Артёму?','']],
+['Итог','Наш будущий дом','Здесь только твои ответы. Поделись ссылкой, чтобы Артём увидел и схемы.']];
+const items=[['Дом',12,10],['Гараж',7,6],['Баня',5,5],['Бассейн',4,8],['Терраса',6,3],['Беседка',4,4],['Сад',8,7],['Мангал',3,3],['Пруд',5,4],['Газон',6,7],['Огород',6,4],['Теплица',3,6],['Качели',3,2],['Детская',5,5],['Гостевой дом',7,6],['Мастерская',6,5],['Парковка',6,6],['Навес',6,4],['Чан',3,3],['Цветник',4,2],['Кострище',4,4],['Вольер',4,3],['Хозблок',4,3],['Спорт',6,9],['Фонтан',3,3],['Причал',3,5],['Лежаки',4,2],['Летняя кухня',5,4]];
+let s={},i=0,selected=0,floor=0,timeout,shared=false;const key='ourplace-v1',num=(k,d)=>+s[k]>0?+s[k]:d;
+function pack(){let raw=JSON.stringify(s,(k,v)=>v===''||Array.isArray(v)&&!v.length?undefined:typeof v==='number'?Math.round(v*10000)/10000:v);return btoa(Array.from(new TextEncoder().encode(raw),n=>String.fromCharCode(n)).join('')).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')}
+try{if(location.hash.startsWith('#p=')){s=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(3).replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));i=8;shared=true}else s=JSON.parse(localStorage.getItem(key)||'{}');if(!s||typeof s!=='object')s={}}catch{s={}}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(timeout);timeout=setTimeout(()=>$('toast').style.display='none',3300)}
+function save(){try{if(!shared)localStorage.setItem(key,JSON.stringify(s));else history.replaceState(null,'','#p='+pack());$('status').textContent=shared?'Копия по ссылке':'Сохранено'}catch{$('status').textContent='Только в этой вкладке'}}
+function clean(){
+let obj={},str=v=>typeof v==='string'?v.slice(0,700):'';
+for(let [k,t,v,m] of pages.flatMap(p=>p.slice(3))){
+if(m)obj[k]=Array.isArray(s[k])?s[k].filter(x=>v.split('|').includes(x)):[];
+else if(k=='area'||k=='size')obj[k]=+s[k]>=1&&+s[k]<=9999?String(+s[k]):'';
+else if(str(s[k]))obj[k]=str(s[k]);
+if(str(s['x'+k]))obj['x'+k]=str(s['x'+k])}
+for(let k of Object.keys(s))if(/^(r[0-2][0-2][0-5]|note[0-7])$/.test(k))obj[k]=str(s[k]);
+if(Array.isArray(s.objects))obj.objects=s.objects.filter(a=>a&&Number.isInteger(a.id)&&items[a.id]).map(a=>{let b={id:a.id,x:Math.min(1,Math.max(0,+a.x||0)),y:Math.min(1,Math.max(0,+a.y||0)),turn:!!a.turn};for(let k of ['w','h'])if(+a[k]>=1&&+a[k]<=100)b[k]=+a[k];return b});
+s=obj}
+clean();
+const fields=pages.flatMap(p=>p.slice(3)),options=k=>fields.find(f=>f[0]==k)[2].split('|'),eq=(k,v)=>Array.isArray(s[k])?s[k].includes(v):s[k]===v;
+function field([k,title,values,multi]){
+if(!values)return '<h3>'+title+'</h3>'+memo(k);
+let number=['area','size'].includes(k);
+return '<h3>'+title+'</h3><div class="'+(k=='layout'?'layouts':'chips')+'">'+values.split('|').map((v,j)=>'<button data-k="'+k+'" data-j="'+j+'" class="opt '+(eq(k,v)?'on':'')+'" aria-pressed="'+eq(k,v)+'">'+(k=='layout'?plan(j,0,true):'')+v+'</button>').join('')+'</div>'+(k=='layout'?floorUI():k=='floors'?'':number?'<input type="number" min="1" max="9999" data-write="'+k+'" aria-label="'+title+'" placeholder="Свой размер" value="'+esc(s[k])+'">':'<input data-write="x'+k+'" aria-label="Свой вариант — '+title+'" maxlength="140" placeholder="Свой вариант или уточнение" value="'+esc(s['x'+k])+'">')}
+function memo(k){return '<textarea aria-label="Пожелания" maxlength="700" data-write="'+k+'" placeholder="Напиши своими словами…">'+esc(s[k])+'</textarea>'}
+const types=['Кухня-гостиная','Спальня','Детская','Ванная','Холл','Кабинет','Гостиная','Кухня','Гардероб','Кладовая','Постирочная','Гостевая','Мастерская','Кинотеатр','Спортзал','Библиотека','Лестница','Санузел'];
+const plans=[[[0,0,6,6,0],[6,0,4,4,1],[6,4,4,4,2],[0,6,3,2,3],[3,6,3,2,4]],[[0,0,3,5,1],[3,0,4,6,0],[7,0,3,5,2],[0,5,3,3,3],[3,6,4,2,4],[7,5,3,3,5]],[[0,0,4,4,7],[0,4,4,4,6],[4,0,3,5,1],[7,0,3,5,2],[4,5,3,3,4],[7,5,3,3,3]]];
+const layout=()=>options('layout').indexOf(s.layout),floors=()=>[1,2,3].includes(+s.floors)?+s.floors:1;
+function room(j,f,n){return types[s['r'+j+f+n]]||types[f&&n===0?11:plans[j][n][4]]}
+function plan(j,f,mini=false){
+return '<svg class="draw" viewBox="-4 -4 508 408" xmlns="http://www.w3.org/2000/svg"><rect x="-4" y="-4" width="508" height="408" fill="#121411"/>'+plans[j].map(([x,y,w,h,t],n)=>{let name=mini?types[t]:room(j,f,n),a=w*50,b=h*50,l=a/2;let bed=/Спальня|Детская|Гостевая/.test(name),kitch=name.includes('Кухня');return '<g transform="translate('+x*50+' '+y*50+')"><rect width="'+a+'" height="'+b+'" fill="'+(bed?'#392d30':'#23261f')+'" stroke="#e1c592" stroke-width="4"/><g stroke="#a79577" stroke-width="2" fill="none" transform="translate('+(l-35)+' 10)">'+(bed?'<rect width="70" height="67" rx="4"/><path d="M0 22H70M35 0V22"/>':kitch?'<path d="M0 0H82V13H12V49H0Z"/><rect x="24" y="24" width="50" height="26" rx="5"/>':name=='Ванная'?'<rect width="70" height="27" rx="13"/>':'<rect width="70" height="24" rx="4"/><path d="M12 0V24M58 0V24"/>')+'</g><text text-anchor="middle" fill="#fff3db" x="'+l+'" y="'+(b*.65)+'" font-size="'+(mini?21:17)+'">'+esc(name)+'</text>'+(!mini&&s.area?'<text text-anchor="middle" fill="#e4b7bc" x="'+l+'" y="'+(b*.65+23)+'" font-size="16">'+(num('area',0)*w*h/80/floors()).toFixed(1)+' м²</text>':'')+'</g>'}).join('')+'</svg>'}
+function floorUI(){let j=layout();if(j<0)return '';floor=Math.min(floor,floors()-1);return '<div class="panel"><div class="chips">'+Array.from({length:floors()},(_,f)=>'<button data-floor="'+f+'" class="'+(f==floor?'on':'')+'">'+(f+1)+' этаж</button>').join('')+'</div>'+plan(j,floor)+'<p>'+(s.area?'Площади распределены поровну между этажами.':'Укажи площадь в разделе «Дом», чтобы увидеть метраж.')+'</p>'+plans[j].map((r,n)=>'<label class="row" style="margin-top:8px">Зона '+(n+1)+'<select data-write="r'+j+floor+n+'">'+types.map((t,z)=>'<option value="'+z+'" '+(room(j,floor,n)==t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join('')+'</div>'}
+function dimensions(){let ratio=[1,.72,.44,1.8][options('shape').indexOf(s.shape)]||1,w=Math.sqrt(num('size',10)*100*ratio),h=w/ratio;return [w,h]}
+function box(n){let a=s.objects[n],m=items[a.id],w=a.w||m[1],h=a.h||m[2];if(!a.id&&s.area){w=Math.sqrt(num('area',120)*1.2/floors());h=w/1.2}return a.turn?[h,w]:[w,h]}
+function geometry(){let [w,h]=dimensions();return (s.objects||[]).map((a,n)=>{let [b,c]=box(n);return [Math.max(0,w-b)*a.x,Math.max(0,h-c)*a.y,b,c]})}
+function overlaps(g,n){let [w,h]=dimensions(),[x,y,b,c]=g[n];return b>w+.001||c>h+.001||g.some(([X,Y,B,C],j)=>n!==j&&x<X+B-.001&&X<x+b-.001&&y<Y+C-.001&&Y<y+c-.001)}
+function drawing(readonly=false){
+let [w,h]=dimensions(),k=Math.min(470/w,500/h),W=w*k,H=h*k,g=geometry(),gate=options('gate').indexOf(s.gate);
+let svg='<svg id="map" class="draw" viewBox="-40 -42 '+(W+80)+' '+(H+90)+'" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="'+(k*5)+'" height="'+(k*5)+'" patternUnits="userSpaceOnUse"><path d="M0 0H'+k*5+'V'+k*5+'" fill="none" stroke="#525743"/></pattern></defs><rect x="-40" y="-42" width="100%" height="100%" fill="#191a17"/><rect width="'+W+'" height="'+H+'" fill="#272f25"/><rect width="'+W+'" height="'+H+'" fill="url(#grid)" stroke="#d6b98b" stroke-width="2"/><g fill="#e9d8bd" font-size="17" text-anchor="middle"><text x="'+W/2+'" y="-12">С · '+w.toFixed(1)+' м</text><text transform="translate(-12 '+H/2+') rotate(-90)">'+h.toFixed(1)+' м</text><text x="'+W/2+'" y="'+(H+30)+'">Ю</text></g>';
+if(gate>=0)svg+='<path stroke="#ecadbc" stroke-width="8" d="'+['M'+(W/2-24)+' '+H+'h48','M'+(W/2-24)+' 0h48','M0 '+(H/2-24)+'v48','M'+W+' '+(H/2-24)+'v48'][gate]+'"/>';
+return svg+g.map(([x,y,b,c],n)=>{let a=s.objects[n],t=items[a.id][0],B=b*k,C=c*k;return '<g data-id="'+n+'" transform="translate('+x*k+' '+y*k+')"><rect width="'+B+'" height="'+C+'" rx="3" fill="'+([3,8,24].includes(a.id)?'#33555e':[6,9,10,19].includes(a.id)?'#496542':a.id?'#65543f':'#835959')+'" stroke="'+(overlaps(g,n)?'#ff6969':!readonly&&selected===n?'#fff':'#cfae76')+'" stroke-width="3"/><text x="'+B/2+'" y="'+C/2+'" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="'+Math.min(18,B/(t.length*.61),C*.7)+'">'+t+'</text></g>'}).join('')+'</svg>'}
+function yard(){let a=s.objects?.[selected],g=geometry(),[w,h]=dimensions();return '<div class="panel"><div class="row"><small>'+num('size',10)+' сот. · сетка 5 м</small><span class="hint">'+(s.gate?'Розовым — въезд':'')+'</span></div>'+(!s.size||!s.shape||!s.area||!s.floors?'<p>Для эскиза пока принято: '+[!s.size?'10 соток':'',!s.shape?'квадрат':'',!s.area?'дом 120 м²':'',!s.floors?'один этаж':''].filter(Boolean).join(', ')+'. </p>':'')+'<div id="canvas">'+drawing()+'</div><p class="warn" id="conflict">'+conflict()+'</p>'+(a?'<div class="row"><b>'+items[a.id][0]+'</b><span>'+box(selected).map(v=>+v.toFixed(1)).join(' × ')+' м</span></div><div class="chips" style="margin-top:10px"><button id="rotate">Повернуть</button><button id="remove">Убрать</button></div>'+(a.id?'<div class="row">'+['w','h'].map((k,j)=>'<label>'+['Ширина','Длина'][j]+', м<input type="number" min="1" max="100" data-dim="'+k+'" value="'+(a[k]||items[a.id][j+1])+'"></label>').join('')+'</div>':'<p>Площадь дома меняется в разделе «Дом».</p>'):'<p>Нажми «+ Дом» или добавь любой объект ниже.</p>')+'</div><div class="chips">'+items.map(([t],j)=>'<button data-add="'+j+'" '+(!j&&s.objects?.some(a=>!a.id)?'disabled':'')+'>+ '+t+'</button>').join('')+'</div><p>Это эскиз пожеланий. Он не учитывает границы застройки, проезды и строительные нормы.</p>'}
+function conflict(){let g=geometry();return g.some((_,n)=>overlaps(g,n))?'Есть пересечения или объект больше участка.':''}
+function summary(){let out='';
+pages.slice(0,8).forEach(([name,,, ...fs],idx)=>{let lines=fs.map(([k,t])=>{let v=[Array.isArray(s[k])?s[k].join(', '):s[k],s['x'+k]].filter(Boolean).join(' · ');return v?'<div class="summary"><b>'+t+'</b> — '+esc(v)+'</div>':''}).join('');
+if(idx==3&&layout()>=0)for(let f=0;f<floors();f++)lines+='<div class="panel">'+(f+1)+' этаж'+plan(layout(),f)+'</div>';
+if(idx==4&&s.objects?.length)lines+='<div class="panel">'+drawing(true)+s.objects.map((a,n)=>items[a.id][0]+' '+box(n).map(x=>+x.toFixed(1)).join(' × ')+' м').join(', ')+'<p class="warn">'+conflict()+'</p><p>Эскиз, размеры ориентировочные.</p></div>';
+if(s['note'+idx])lines+='<p class="summary">'+esc(s['note'+idx])+'</p>';
+if(lines)out+='<section><div class="row"><h2>'+name+'</h2><button data-page="'+idx+'">Изменить</button></div>'+lines+'</section>'});
+return (out||'<p class="panel">Выбери что-нибудь в разделах выше. Здесь соберётся твой проект.</p>')+'<div class="chips noPrint"><button class="primary" id="share">Поделиться проектом</button><button id="copy">Скопировать ссылку</button><button id="print">Печать / PDF</button><button id="reset">'+(shared?'Вернуться к своему':'Начать заново')+'</button></div><p class="noPrint">Ссылка содержит твои ответы. Отправляй её только тому, кому хочешь показать проект. После изменений создай новую ссылку.</p><textarea id="manual" hidden readonly></textarea>'}
+function render(){
+let [name,title,help,...fs]=pages[i];$('tabs').innerHTML=pages.map(([label],n)=>'<button data-page="'+n+'" class="'+(n===i?'on':'')+'">'+label+'</button>').join('');
+let b=$('tabs').children[i];$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-32;
+$('body').innerHTML='<small class="tag">0'+(i+1)+' / 09 · '+name+'</small><h2>'+title+'</h2><p>'+help+'</p>'+(i===8?summary():(i===4?yard():fs.map(field).join(''))+(i<7?'<h3>Что ещё важно?</h3>'+memo('note'+i):''));
+$('prev').disabled=i===0;$('next').textContent=i===8?'К началу':i===7?'Собрать проект':'Дальше';$('status').textContent=shared?'Копия по ссылке':(i+1)+' из 9'}
+function go(n){i=n;render();$('tabs').scrollIntoView({block:'start'})}
+function update(){save();render()}
+function add(id){s.objects??=[];let obj={id,x:.5,y:.5};s.objects.push(obj);selected=s.objects.length-1;
+if(selected)outer:for(let y=0;y<=10;y++)for(let x=0;x<=10;x++){obj.x=x/10;obj.y=y/10;if(!overlaps(geometry(),selected))break outer}
+update();$('canvas').scrollIntoView({block:'center'})}
+function read(el){let k=el.dataset.write;if(!k)return;let val=el.value;if(el.type=='number'&&val&&(!el.validity.valid||+val<1))return;s[k]=val;save()}
+document.oninput=e=>{if(e.target.tagName!='SELECT')read(e.target)};
+document.onchange=e=>{let el=e.target;if(el.dataset.dim){if(el.validity.valid&&+el.value>0){s.objects[selected][el.dataset.dim]=+el.value;update()}else render()}else if(el.tagName=='SELECT'||el.type=='number'){read(el);render()}};
+document.onclick=async e=>{let b=e.target.closest('button');if(!b)return;let {page,k,j,add:id,floor:f}=b.dataset;
+if(page!=null)return go(+page);if(id!=null)return add(+id);if(f!=null){floor=+f;return render()}
+if(k){let v=options(k)[j];if(fields.find(a=>a[0]==k)[3]){let a=s[k]||[];s[k]=a.includes(v)?a.filter(t=>t!==v):[...a,v]}else s[k]=s[k]===v?'':v;return update()}
+switch(b.id){case 'result':go(8);break;case 'next':go((i+1)%9);break;case 'prev':go(Math.max(0,i-1));break;
+case 'rotate':s.objects[selected].turn=!s.objects[selected].turn;update();break;case 'remove':s.objects.splice(selected,1);selected=0;update();break;
+case 'print':window.print();break;
+case 'reset':if(shared){location.hash='';location.reload()}else if(confirm('Удалить свои ответы с этого устройства и начать заново?')){s={};selected=floor=0;save();go(0)}break;
+case 'share':case 'copy':{let url=(location.protocol=='file:'?'https://aelz1233.github.io/how-to-fish-color-tool/home/':location.href.split('#')[0])+'#p='+pack();
+if(b.id==='share'&&navigator.share)try{await navigator.share({title:'Наш будущий дом',url});return}catch(err){if(err.name==='AbortError')return}
+try{await navigator.clipboard.writeText(url);toast('Ссылка скопирована')}catch{$('manual').hidden=false;$('manual').value=url;$('manual').select();toast('Скопируй выделенную ссылку')}}}}
+let drag;
+document.onpointerdown=e=>{let el=e.target.closest('#map g[data-id]');if(!el||i!==4)return;selected=+el.dataset.id;el.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,...geometryPoint(),el}}
+function geometryPoint(){return {sx:s.objects[selected].x,sy:s.objects[selected].y}}
+document.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;let [w,h]=dimensions(),[b,c]=box(selected),k=Math.min(470/w,500/h),scale=$('map').getScreenCTM().a*k,obj=s.objects[selected],clamp=x=>Math.min(1,Math.max(0,x));
+obj.x=clamp(drag.sx+(e.clientX-drag.x)/scale/Math.max(.001,w-b));obj.y=clamp(drag.sy+(e.clientY-drag.y)/scale/Math.max(.001,h-c));let [x,y]=geometry()[selected];drag.el.setAttribute('transform','translate('+x*k+' '+y*k+')');$('conflict').textContent=conflict()}
+document.onpointerup=document.onpointercancel=e=>{if(drag&&drag.id===e.pointerId){drag=null;update()}};
+render();if(shared)$('hero').innerHTML='<small>Артём и Полина</small><h1>Вот как я это вижу</h1><p>Это копия проекта. Твои собственные ответы на устройстве сохранятся.</p>';
+</script></html>
