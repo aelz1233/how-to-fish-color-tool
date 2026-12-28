@@ -22,6 +22,10 @@ h3{font-size:19px;letter-spacing:-.3px;font-weight:600;margin:30px 0 14px}.opt{f
 #hero{padding-bottom:182px}#hero svg{height:184px}#body.yard{scroll-margin:10px}.yard>p:first-of-type{display:none}.yard h2{font-size:26px;margin:0 0 6px}.board .draw{max-height:clamp(195px,calc(100svh - 485px),370px)}.studio{margin-top:5px}.props .moves button{min-height:44px}.props .tools{margin-top:6px}.board .row{font-size:13px;gap:4px}.board .row button{padding:6px 9px}.board{padding-top:8px}.props .hint{font-size:12px}.props .row button{padding:4px 8px}#conflict{font-size:12px;text-align:center;margin:0}.props{padding-top:2px}.props select{margin-bottom:5px}.props .tools button{min-height:44px}
 }
 #toast{pointer-events:none}button{touch-action:manipulation}
+</style><style>
+.moreVehicles{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.moreVehicles .opt{text-align:center;padding:8px}.moreVehicles svg{width:100%;display:block}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));max-height:430px;overflow:auto;align-items:stretch}.catalog .results{max-height:425px}.results .opt{padding:9px;min-width:0;position:relative;text-align:center;background:radial-gradient(ellipse at 50% 30%,#39383a,#1a1b1e 74%);font-size:14px}.results .opt.on{border-color:var(--gold);background:#352e25}.results .opt.on:after{content:"✓";position:absolute;right:9px;top:3px;color:var(--gold)}.results svg{display:block;width:100%;margin-bottom:5px}.results .opt[hidden]{display:none}
+#furnish{max-width:680px;margin:12px auto;border-top:1px solid var(--line);padding-top:12px}#furnish h3{margin:0}#zone{width:100%;margin-top:12px}#roomMap{touch-action:none;cursor:grab;max-height:40svh;margin:14px 0;background:#131416;border-radius:10px}#roomMap *{touch-action:none}#roomMap text{pointer-events:none}.roomShelf{max-height:175px;overflow:auto;padding:8px 0}.roomShelf button{flex-grow:1}#viewport{margin:14px 0;border-radius:18px;overflow:hidden;height:clamp(340px,56svh,700px);background:radial-gradient(ellipse,#383639,#191a1d);display:grid;place-items:center;position:relative}#viewport canvas{position:absolute;inset:0;touch-action:none}#viewTools button{font-size:15px}#viewport p{padding:16px}
+@media(max-width:600px){.catalog .results{grid-template-columns:repeat(2,minmax(0,1fr));max-height:375px}.results span{overflow-wrap:anywhere}.catalog .results .opt{font-size:13px;padding:8px 4px}#viewTools button{font-size:14px}}
 </style><header><span>А <i style="color:#e9a7b5">♡</i> П</span><button id="result">Мой проект</button></header>
 <main><div id="hero">
 <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -81,7 +85,7 @@ const pages=[
 ['bath','Ванная','Отдельно стоящая ванна|Душ без порога|Две раковины|Окно в сад|Джакузи|Зеркало с подсветкой',1],
 ['kitchen','Кухня','Барная стойка|Большой стол|Кофейный уголок|Скрытая техника|Мойка у окна|Винный шкаф',1],
 ['light','Освещение','Много солнца|Тёплый рассеянный свет|Скрытая подсветка|Большие люстры|Свечи|Гирлянды на улице',1]],
-['Гараж','На чём будем ездить?','Можно выбрать несколько моделей или вписать конкретную комплектацию.',
+['Гараж','На чём будем ездить?','Выбирай несколько моделей. Иллюстрации показывают тип техники, детали конкретных моделей могут отличаться.',
 ['hers','Машины Поли',cars,1],
 ['his','Машины Артёма',cars,1],
 ['bikeHer','Мотоциклы Поли',bikes,1],
@@ -90,14 +94,190 @@ const pages=[
 ['parking','Хранение и уход','Тёплый гараж|Гараж с выходом в дом|Навес|Собственная мастерская|Подъёмник|Мойка|Зарядка электромобиля',1]],
 ['Мечты','А что самое важное?','Здесь можно описать то, чего нет в списках.',
 ['priority','Без чего ты не представляешь наш дом?',''],['avoid','Чего точно не должно быть?',''],['morning','Как проходит наш идеальный выходной?',''],['secret','Что хочешь сказать Артёму?','']],
-['Итог','Наш будущий дом','Здесь только твои ответы. Поделись ссылкой, чтобы Артём увидел и схемы.']];
+['Итог','Наш будущий дом','Здесь только твои ответы. Поделись ссылкой, чтобы Артём увидел и схемы.'],['3D','Дом в объёме','Вращай макет одним пальцем. Двумя можно приблизить или сдвинуть.']];
 const items=[['Дом',12,10],['Гараж',7,6],['Баня',5,5],['Бассейн',4,8],['Терраса',6,3],['Беседка',4,4],['Сад',8,7],['Мангал',3,3],['Пруд',5,4],['Газон',6,7],['Огород',6,4],['Теплица',3,6],['Качели',3,2],['Детская',5,5],['Гостевой дом',7,6],['Мастерская',6,5],['Парковка',6,6],['Навес',6,4],['Чан',3,3],['Цветник',4,2],['Кострище',4,4],['Вольер',4,3],['Хозблок',4,3],['Спорт',6,9],['Фонтан',3,3],['Причал',3,5],['Лежаки',4,2],['Летняя кухня',5,4]];
 let taps=0;let s={},i=0,selected=0,floor=0,timeout,shared=false;const key='ourplace-v1',num=(k,d)=>+s[k]>0?+s[k]:d;
 function pack(){let raw=JSON.stringify(s,(k,v)=>v===''||Array.isArray(v)&&!v.length?undefined:typeof v==='number'?Math.round(v*10000)/10000:v);return btoa(Array.from(new TextEncoder().encode(raw),n=>String.fromCharCode(n)).join('')).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')}
 try{if(location.hash.startsWith('#p=')){s=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(3).replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));i=8;shared=true}else s=JSON.parse(localStorage.getItem(key)||'{}');if(!s||typeof s!=='object')s={}}catch{s={}}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(timeout);timeout=setTimeout(()=>$('toast').style.display='none',3300)}
 function save(){try{if(!shared)localStorage.setItem(key,JSON.stringify(s));else history.replaceState(null,'','#p='+pack());$('status').textContent=shared?'Копия по ссылке':'Сохранено'}catch{$('status').textContent='Только в этой вкладке'}}
+function autoType(v){
+if(/G-Class|Defender|Wrangler|Niva|Cruiser|Lexus LX/.test(v))return 'box'
+if(/X[3567]|Cayenne|Rover|RX|Q8|Urus|GLE|Macan|RAV|XC90|L9|Santa/.test(v))return 'suv'
+if(/MINI|Golf|Civic/.test(v))return 'hatch'
+if(/911|M[248] |Z4|R8|Supra|GT-R|MX-5|Mustang|Camaro|Challenger|Huracán|Roma|Continental|AMG GT/.test(v))return 'sport'
+return 'saloon'}
+function extraPic(v,n){
+if(!n||n===3)return vehiclePic(v,true);
+let wheels=[1,2,6].includes(n)?'<g stroke="#cbbb9d" stroke-width="4" fill="#17181a"><circle cx="54" cy="69" r="19"/><circle cx="165" cy="69" r="19"/></g>':'<path d="M17 86H108M125 86H195" stroke="#81bbcd" stroke-width="3"/>';
+let paths=['','M19 54L39 35 103 38 134 27 184 35 197 56 160 45 131 68H80L65 45Z','M54 69L80 34 100 69H54M100 69L145 31 80 38M145 31L165 69M140 31L137 20H155M69 30H90','','M19 59L79 48 122 45 153 23 144 47 205 42 167 72 51 77Z','M18 45H70L89 24H141L165 45H205L173 76H40Z','M18 62V15H154V30H175L197 49V67H183Q165 31 144 67H74Q54 31 34 65Z'];
+return '<svg viewBox="0 0 220 100" aria-hidden="true">'+wheels+'<path d="'+paths[n]+'" fill="'+(n===2?'none':'#ae8061')+'" stroke="#f8d7a2" stroke-width="4"/>'+(n===6?'<path d="M32 25H75V42H32ZM85 25H126V42H85ZM155 35H173L184 48H155Z" fill="#192433"/>':'')+'</svg>'}
+function vehiclePic(v,bike){
+if(v.startsWith('Не нуж'))return '';
+let hash=[...v].reduce((x,t)=>(x*31+t.charCodeAt(0))%65535,0),color=v===special?'#242529':/KTM/.test(v)?'#fc742e':/Ducati|Honda CRF/.test(v)?'#e3443a':/Kawasaki/.test(v)?'#80c647':['#d0ada3','#b7c1ca','#3c638f','#c24a3e','#74624c','#fbf3de','#697875','#8c9ca1','#b5925a'][hash%9],kind=autoType(v),high=['suv','box'].includes(kind),sport=kind==='sport',short=kind==='hatch',r=bike?20:high?17:15;
+function wheel(x){return '<g transform="translate('+x+' 68)"><circle r="'+r+'" fill="#0c0d0e" stroke="#424448"/><circle r="'+(r-5)+'" fill="#222326" stroke="#a8acb1" stroke-width="1.6"/>'+Array.from({length:bike?10:7},(_,n)=>'<path d="M0 0L-2 -'+(r-6)+'" stroke="#b3b0ac" stroke-width="'+(bike?1:2.4)+'" transform="rotate('+n*(bike?36:360/7)+')"/>').join('')+'<circle r="3" fill="#c6bbb1"/></g>'}
+let svg='<svg aria-hidden="true" viewBox="0 0 220 100" style="color:'+color+'"><ellipse cx="110" cy="85" rx="96" ry="5" fill="#090a0b" opacity=".8"/>';
+if(bike){
+let dirt=/CRF|SMC|Supermoto|SMR|EXC|FS 450|FE 501|YZ450|WR250|DR-Z|Hypermotard/.test(v),low=/Fat Boy|Sportster|Rebel|Diavel/.test(v),race=/CBR|YZF| R7|Ninja|Panigale|GSX|Hayabusa|RSV|1000 RR/.test(v);
+svg+=wheel(54)+wheel(163)+'<path d="M54 68L103 62 78 39 134 34 162 68" fill="none" stroke="#929092" stroke-width="5"/><path d="M131 32L163 68" stroke="#d7a962" stroke-width="4"/><path d="M136 35L128 15 114 14" stroke="#a5a9ac" stroke-width="3" fill="none"/><path d="M80 35L122 33 132 55 113 73 91 69Z" fill="#33343a" stroke="#726b61"/><circle cx="106" cy="58" r="11" fill="#646262" stroke="#19191d" stroke-width="3"/><path d="M119 67L71 60 49 48" stroke="#ccc3ae" stroke-width="5" fill="none"/><path fill="currentColor" d="'+(dirt?'M29 22L92 28 128 20 141 31 119 50 96 37 64 41Z M137 26L149 19 153 38 181 40 148 45Z':low?'M38 43Q47 36 62 39L96 45Q111 19 135 38L124 48H85Z':race?'M34 22L85 33Q107 12 129 28L143 13 164 34 142 44 131 71 94 73 122 45 69 37Z':'M33 25L97 31Q110 16 136 32L122 47 93 39 59 38Z M137 27L151 31 148 44Z')+'"/><path d="'+(low?'M62 38L96 45':'M49 25L94 32')+'" stroke="#0f1012" stroke-width="6"/><path d="M141 31L149 34" stroke="#ffedc5" stroke-width="4"/>'
+}else{
+let roof={box:'M26 50L29 21H137L162 47',suv:'M23 51L48 25Q82 20 126 25L166 47',sport:'M22 56L75 35Q103 26 132 39L161 52',saloon:'M22 51L54 46 79 30Q104 26 132 32L162 49',hatch:'M37 53L49 29Q88 23 122 29L155 48'}[kind],back=short?65:53;
+svg+='<path d="'+roof+'L196 53Q207 56 206 71L195 74H'+(short?36:20)+'L'+(short?33:14)+' 63 17 53Z" fill="currentColor" stroke="#a3a29d" stroke-width=".8"/><path d="'+({box:'M36 25H135L153 45H36Z',suv:'M35 46L51 28Q93 24 126 28L154 46Z',sport:'M58 48Q103 18 153 50Z',saloon:'M62 46L80 34Q107 29 130 35L153 47Z',hatch:'M47 46L54 32Q84 27 121 32L147 47Z'}[kind])+'" fill="#16212a" stroke="#999fa1"/><path d="M104 '+(high?24:32)+'L101 48M73 27V46" stroke="currentColor" stroke-width="4" opacity="'+(high?1:0)+'"/><path d="M105 34L101 48" stroke="#33373a" stroke-width="3"/><path d="M23 65L204 58 200 72 26 73Z" opacity=".32"/><path d="M30 53L181 52" stroke="white" opacity=".5"/><path d="M100 49V69M138 49L136 69" stroke="#1b1b1c" opacity=".55"/><path d="M186 54L202 56 203 60H193Z" fill="#fff2c4"/><path d="M20 53H39L34 59H18Z" fill="#ec5951"/>'+wheel(back)+wheel(169)
+}
+return svg+'</svg>'}
+
+const furniture=[['Кровать',1.8,2,.52],['Диван',2.2,.95,.48],['Кресло',.85,.85,.46],['Шкаф',1.8,.6,2.1],['Стол',1.4,.8,.76],['Стул',.45,.45,.46],['Тумба',.5,.45,.55],['Комод',1.4,.5,.85],['Кухня',2.4,.6,.9],['Остров',1.8,.85,.9],['Ванна',1.7,.75,.55],['Душ',.9,.9,1.9],['Раковина',.65,.5,.8],['Унитаз',.45,.65,.48],['ТВ-тумба',1.6,.4,.5],['Письменный стол',1.2,.6,.76],['Детская кровать',.9,1.8,.45],['Растение',.45,.45,1.1],['Стеллаж',1.2,.36,1.9],['Журнальный столик',.9,.55,.42]];
+let zone=0,picked=-1,fd=null,fhist=[];
+const zoneKey=()=>''+layout()+floor+zone,group=()=>s.rooms?.[zoneKey()]||[],unit=()=>Math.sqrt(num('area',120)/floors()/80);
+function sizeOf(item){let [,a,b]=furniture[item[0]];return item[3]?[b,a]:[a,b]}
+function spanOf(){return plans[layout()][zone].slice(2,4).map(n=>n*unit())}
+function sprite(a,n){
+let [w,d]=sizeOf(a),label=furniture[a[0]][0],id=a[0],active=n===picked,paint=[0,1,2,16].includes(id)?'#a06e75':[10,11,12,13].includes(id)?'#557886':id===17?'#466b4c':'#97704d';
+let line=[0,16].includes(id)?'M5 22H95M50 0V22':[1,2].includes(id)?'M10 100V22H90V100M50 22V100':id===3?'M50 0V100M0 10H100':'M5 5H95V95H5Z';
+return '<g data-piece="'+n+'" transform="translate('+a[1]*100+' '+a[2]*100+')"><rect width="'+w*100+'" height="'+d*100+'" rx="5" fill="'+paint+'" stroke="'+(active?'#ffe098':'#d7c8ac')+'" stroke-width="'+(active?5:2)+'"/><svg width="'+w*100+'" height="'+d*100+'" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+line+'" fill="none" stroke="#fff9" stroke-width="2"/></svg><text x="'+w*50+'" y="'+d*55+'" fill="white" text-anchor="middle" dominant-baseline="middle" font-size="'+Math.min(19,w*150/label.length,d*60)+'">'+label+'</text></g>'}
+function fit(a,skip){
+let [W,D]=spanOf(),[w,d]=sizeOf(a);
+return w<=W&&d<=D&&a[1]>=0&&a[2]>=0&&a[1]+w<=W+.0001&&a[2]+d<=D+.0001&&!group().some((b,n)=>{let [u,v]=sizeOf(b);return skip!==n&&b[1]<a[1]+w-.0001&&a[1]<b[1]+u-.0001&&a[2]<b[2]+v-.0001&&b[2]<a[2]+d-.0001})}
+function furnishUI(){
+let [w,d]=spanOf(),a=group()[picked],sketch=group().some((a,n)=>!fit(a,n));
+return '<div class="row"><h3>Мебель</h3><button data-ract="undo" '+(fhist.length?'':'disabled')+'>Отменить</button></div><select id="zone" aria-label="Комната">'+plans[layout()].map((v,n)=>'<option value="'+n+'" '+(n===zone?'selected':'')+'>'+(n+1)+'. '+room(layout(),floor,n)+'</option>').join('')+'</select><p style="margin:10px 0">'+w.toFixed(2)+' × '+d.toFixed(2)+' м · сетка 50 см'+(!s.area?' · пример на 120 м²':'')+'</p><svg id="roomMap" class="draw" viewBox="-4 -4 '+(w*100+8)+' '+(d*100+8)+'"><defs><pattern id="tiles" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0H50V50H0Z" fill="none" stroke="#ffffff22"/></pattern></defs><rect width="'+w*100+'" height="'+d*100+'" fill="#322f2c" stroke="#eac892" stroke-width="6"/><rect width="'+w*100+'" height="'+d*100+'" fill="url(#tiles)"/><g id="pieces">'+group().map(sprite).join('')+'</g></svg><p class="hint">'+(sketch?'После изменения площади проверь, помещается ли мебель.':'Перетаскивай мебель или нажми на свободное место.')+'</p>'+(a?'<div class="row" style="margin:12px 0"><b>'+furniture[a[0]][0]+' · '+sizeOf(a).join(' × ')+' м</b></div><div class="moves">'+['←','↑','↓','→'].map((v,n)=>'<button data-ract="m'+n+'">'+v+'</button>').join('')+'</div><div class="tools" style="margin:10px 0"><button data-ract="turn">Повернуть</button><button data-ract="remove">Убрать</button></div>':'')+'<div class="chips roomShelf">'+furniture.map(([v],n)=>'<button data-ract="add'+n+'">+ '+v+'</button>').join('')+'</div>'}
+function fRefresh(){if($('furnish'))$('furnish').innerHTML=furnishUI()}
+function fSave(arr){
+s.rooms??={};fhist.push([zoneKey(),group()]);if(fhist.length>30)fhist.shift();s.rooms[zoneKey()]=arr;save();fRefresh()}
+function locate(a,x,y){let [w,d]=sizeOf(a),[W,D]=spanOf();return [a[0],Math.max(0,Math.min(Math.round(x*10)/10,W-w)),Math.max(0,Math.min(Math.round(y*10)/10,D-d)),a[3]]}
+function positionF(a){if(!fit(a,picked)){toast('Здесь недостаточно места');return fRefresh()}let b=group().slice();b[picked]=a;fSave(b)}
+function fAction(act){
+let arr=group().slice(),a=arr[picked];
+if(act==='undo'){let last=fhist.pop();if(last){s.rooms[last[0]]=last[1];picked=-1;save();fRefresh()}return}
+if(act.startsWith('add')){
+let n=+act.slice(3),[W,D]=spanOf();
+for(let turn of [0,1]){let v=[n,0,0,turn],[w,d]=sizeOf(v),xs=[0,W-w],ys=[0,D-d];for(let b of arr){let [bw,bd]=sizeOf(b);xs.push(b[1]+bw,b[1]-w);ys.push(b[2]+bd,b[2]-d)}
+for(let y of ys)for(let x of xs){let q=[n,x,y,turn];if(fit(q,-1)){picked=arr.length;fSave([...arr,q]);return}}}
+return toast('Не помещается. Освободи место в комнате.')}
+if(!a)return;
+if(act==='remove'){arr.splice(picked,1);picked=-1;return fSave(arr)}
+if(act==='turn'){let [w,d]=sizeOf(a);return positionF(locate([a[0],0,0,1-a[3]],a[1]+(w-d)/2,a[2]+(d-w)/2))}
+let n=+act.slice(1);positionF(locate(a,a[1]+[-.1,0,0,.1][n],a[2]+[0,-.1,.1,0][n]))}
+function roomPoint(e){let z=new DOMPoint(e.clientX,e.clientY).matrixTransform($('roomMap').getScreenCTM().inverse());return [z.x/100,z.y/100]}
+document.addEventListener('pointerdown',e=>{
+if(!e.isPrimary||!e.target.closest('#roomMap'))return;
+let node=e.target.closest('[data-piece]'),[x,y]=roomPoint(e);if(node)picked=+node.dataset.piece;
+let a=group()[picked];if(!a)return;let [w,d]=sizeOf(a);
+fd={id:e.pointerId,x,y,dx:node?x-a[1]:w/2,dy:node?y-a[2]:d/2,hit:!!node};
+$('roomMap').setPointerCapture(e.pointerId);e.preventDefault()})
+document.addEventListener('pointermove',e=>{if(!fd||fd.id!==e.pointerId)return;let [x,y]=roomPoint(e),a=locate(group()[picked],x-fd.dx,y-fd.dy);$('pieces').children[picked].setAttribute('transform','translate('+a[1]*100+' '+a[2]*100+')')})
+document.addEventListener('pointerup',e=>{if(!fd||fd.id!==e.pointerId)return;let t=fd,[x,y]=roomPoint(e);fd=null;if(t.hit&&Math.hypot(x-t.x,y-t.y)<.05)return fRefresh();positionF(locate(group()[picked],x-t.dx,y-t.dy))})
+document.addEventListener('pointercancel',()=>{if(fd){fd=null;fRefresh()}})
+
+let unmount=()=>{},mode3=-1,engine;
+function slide3(){
+mode3=layout()<0||mode3>=floors()?-1:mode3;
+return '<div class="chips" style="margin:15px 0"><button data-mode="-1" class="'+(mode3===-1?'on':'')+'">Участок</button>'+ (layout()<0?'<button data-page="3">Выбрать планировку</button>':Array.from({length:floors()},(_,n)=>'<button data-mode="'+n+'" class="'+(mode3===n?'on':'')+'">'+(n+1)+' этаж</button>').join(''))+'</div><div id="viewport"><p id="wait3">Строю макет…</p></div><div class="tools" id="viewTools"><button id="zin" aria-label="Приблизить">＋</button><button id="zout" aria-label="Отдалить">−</button><button id="top3">Сверху</button><button id="home3">Сбросить</button></div><p id="sceneNote" style="margin:15px 0"></p><div class="chips"><button data-page="4">Изменить двор</button><button data-page="3">Мебель</button><button data-page="8">Поделиться проектом</button></div>'}
+async function mount3(){
+let root=$('viewport');try{
+if(!window.HomeGL)await(engine??=new Promise((res,rej)=>{let script=document.createElement('script');script.onload=res;script.onerror=rej;script.src='./engine.js';document.head.append(script)}));
+if(root!==$('viewport'))return;
+const T=window.HomeGL,scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,3000),renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+root.replaceChildren(renderer.domElement);
+const ctrl=new T.OrbitControls(camera,renderer.domElement);ctrl.maxPolarAngle=1.48;ctrl.minZoom=.42;ctrl.maxZoom=10;ctrl.enablePan=true;ctrl.screenSpacePanning=false;
+let mats=new Map(),shapes=new Map(),paint=(s.wall||[]).includes('Дерево')?0xb3835d:(s.wall||[]).includes('Тёмный кирпич')?0x865343:0xeee1cd,black=0x32353a,wood=0xb78359,cream=0xf6e2c4,water=0x329eae,glass=0x476173,leaf=0x507654;
+function mesh(p,kind,x,y,z,w,h,d,c){
+if(!shapes.has(kind))shapes.set(kind,kind===0?new T.BoxGeometry():kind===1?new T.CylinderGeometry(.5,.5,1,20):kind===2?new T.ConeGeometry(.5,1,9):new T.SphereGeometry(.5,12,8));
+if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({color:c,roughness:c===glass?.23:.82}));
+let m=new T.Mesh(shapes.get(kind),mats.get(c));m.scale.set(w,h,d);m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m}
+const cub=(...a)=>mesh(a.shift(),0,...a),cyl=(...a)=>mesh(a.shift(),1,...a);
+function parent(p,x,z){let a=new T.Group();a.position.set(x,0,z);p.add(a);return a}
+function tree(p,x,z,h){cyl(p,x,0,z,h*.09,h*.55,h*.09,wood);mesh(p,2,x,h*.18,z,h*.56,h*.66,h*.56,leaf);mesh(p,2,x,h*.5,z,h*.46,h*.56,h*.46,0x62855a)}
+function structure(p,w,d,id){
+let count=id===0?floors():1,h=id===0?3.15:2.55,garage=id===1||id===15;
+for(let f=0;f<count;f++){
+let y=f*h;cub(p,0,y,0,w,h,d,garage?0x948674:paint);cub(p,0,y,0,w+.12,.18,d+.12,black);
+if(garage){
+cub(p,0,.1,d/2,w*.82,h*.82,.06,black);for(let z=1;z<=6;z++)cub(p,0,z*.29,d/2+.04,w*.78,.03,.05,0x686668)}
+else{
+for(let side of [-1,1]){
+for(let j of [-1,1])cub(p,side*w*.5,y+.66,d*.245*j,.08,h*.56,d*.29,glass);
+cub(p,0,y+.61,-d*.5,w*.72,h*.6,.08,glass);
+cub(p,w*.27*side,y+.35,d*.5,w*.32,h*.67,.12,glass);
+cub(p,w*.27*side,y+.35,d*.5+.07,.08,h*.67,.04,black)}
+cub(p,0,y+.1,d*.5,w*.135,h*.74,.16,f?glass:wood)}
+}
+let y=h*count;
+cub(p,0,y,0,w+.42,.18,d+.42,black);
+if(!garage&&(!id?!/Плоская|террасой/.test(s.roof||'')&&s.style!=='Современный минимализм'&&s.style!=='Хай-тек':true)){
+let rise=Math.min(2.6,d*.32);for(let j of [-1,1]){
+let q=cub(p,0,y+rise/2+.18,j*(d+.45)/4,w+.5,.24,Math.hypot((d+.45)/2,rise),0x4c4845);q.rotation.x=j*Math.atan2(rise,(d+.45)/2)}
+for(let j=0;j<24;j++)cub(p,0,y+j*rise/24,0,w,rise/24,d*(1-(j+1)/24)+.01,paint)}
+if(!id){cub(p,0,.05,d*.5+.45,w*.35,.25,.9,0xc0ad98);cub(p,0,2.52,d*.5+.35,w*.32,.12,1.05,black)}}
+function motor(p,x,z,name,bike){
+let m=parent(p,x,z),color=name===special?0x18181b:bike?0xcd493b:0xc2cbd0;
+if(bike){for(let j of [-1,1]){let tire=cyl(m,0,.25,j*.68,.62,.16,.62,black);tire.rotation.z=1.571;cub(m,0,.33,j*.54,.09,.65,.1,black).rotation.x=-j*.45}
+cub(m,0,.48,0,.42,.33,.92,color);cub(m,0,.8,-.25,.4,.12,.8,black);cub(m,0,1,.48,.78,.06,.08,black);return}
+let hi=['box','suv'].includes(autoType(name));
+cub(m,0,.26,0,1.8,.65,4.2,color);cub(m,0,.9,-.22,1.57,hi?.72:.46,hi?2.96:2.26,glass);cub(m,0,hi?1.62:1.36,-.22,1.6,.1,hi?2.96:2.28,color);
+for(let z1 of [-1.34,1.34])for(let u of [-1,1]){let q=cyl(m,u*.89,.23,z1,.68,.2,.68,0x232226);q.rotation.z=1.57;cub(m,u*.62,.6,2.1,.38,.16,.06,0xffedb5)}}
+function lot(p,w,d,id){
+if([0,1,2,14,15,22].includes(id))return structure(p,w,d,id);
+cub(p,0,0,0,w,.09,d,[6,9,10,19,13].includes(id)?0x88aa65:[16,17,20,23].includes(id)?0xb1a99e:wood);
+if([3,8,18,24].includes(id)){let shape=id===3?cub:cyl;shape(p,0,.09,0,w,.15,d,cream);shape(p,0,.24,0,w*.9,.02,d*.9,water);if(id===24)cyl(p,0,.26,0,.35,1.2,.35,cream)}
+if([4,25].includes(id))for(let j=0;j<10;j++)cub(p,0,.09,(j-4.5)*d/10,w,.02,d*.015,0x8c5c37)
+if(id===6)for(let u of [-1,0,1])for(let v of [-1,1])tree(p,w*.32*u,d*.25*v,Math.min(w,d)*(.47+u*.06));
+if([5,11,17,21,27].includes(id)){for(let u of [-1,1])for(let v of [-1,1])cub(p,w*.45*u,0,d*.45*v,.16,2.35,.16,wood);cub(p,0,2.35,0,w,.2,d,id===11?0x94c3be:black)}
+if([10,19].includes(id))for(let j=-2;j<=2;j++){cub(p,j*w*.18,.1,0,w*.12,.16,d*.9,0x634936);for(let k=-2;k<=2;k++)mesh(p,3,j*w*.18,.23,k*d*.18,w*.12,.36,d*.14,id===19?0xd07988:leaf)}
+if([7,27].includes(id)){cub(p,0,.1,0,w*.75,.9,d*.44,black);cub(p,0,1,0,w*.76,.1,d*.46,cream)}
+if([12,13].includes(id)){for(let u of [-1,1]){cub(p,w*.4*u,.1,0,.12,2.2,.12,wood);cyl(p,w*.17*u,.63,0,.036,1.63,.036,black)}cub(p,0,2.25,0,w,.12,.15,wood);cub(p,0,.55,0,w*.45,.1,.48,0xe29d4e)}
+if(id===20){cyl(p,0,.1,0,w*.5,.4,d*.5,black);mesh(p,2,0,.5,0,.7,.9,.7,0xf5a639)}
+if(id===23){cub(p,0,.1,0,w,.02,d*.015,cream);cub(p,0,0,-d*.44,.12,2.5,.12,black);cub(p,0,2.25,-d*.44,1.35,.75,.1,cream)}
+if(id===26)for(let u of [-1,1])cub(p,w*.23*u,.1,0,w*.31,.33,d*.85,cream)
+}
+function furniture3(p,a){
+let [w,d]=sizeOf(a),id=a[0],h=furniture[id][3],m=parent(p,a[1]+w/2,a[2]+d/2);if(a[3]){m.rotation.y=Math.PI/2;[w,d]=[d,w]}
+if(id===17){cyl(m,0,.01,0,w,.46,d,wood);mesh(m,3,0,.38,0,w*1.4,.77,d*1.4,leaf);return}
+if([4,15,19].includes(id)){for(let u of [-1,1])for(let v of [-1,1])cub(m,w*.41*u,.01,d*.41*v,.06,h,.06,black);cub(m,0,h,0,w,.08,d,wood);return}
+cub(m,0,.02,0,w,h,d,[0,16,1,2,5].includes(id)?0xb57972:id===11?0x87a9ac:[10,12,13].includes(id)?cream:wood);
+if([0,16].includes(id)){cub(m,0,h,0,w,.14,d,cream);cub(m,0,h+.14,d*.14,w,.05,d*.72,0xd3aaa0);cub(m,0,h+.14,-d*.32,w*.83,.14,.4,0xfff9ef)}
+if([1,2,5].includes(id))cub(m,0,h,-d*.42,w,.43,d*.16,0xba8178);
+if([8,9,7].includes(id))cub(m,0,h,0,w,.07,d,cream);
+if(id===14)cub(m,0,h+.05,0,w*.91,.84,.09,black);
+if(id===3||id===18)for(let j of [-1,1])cub(m,w*.23*j,.06,d*.51,w*.44,h*.95,.03,0xddb780)}
+let [W,D]=dimensions(),inside=mode3!==-1,span=unit(),demo=!s.objects?.length;
+if(inside){W=10*span;D=8*span}
+let base=parent(scene,-W/2,-D/2);
+cub(base,W/2,-.44,D/2,W,.44,D,inside?0xcfad8c:0x879969);
+if(inside){
+plans[layout()].forEach(([x,z,w,d],n)=>{
+let m=parent(base,x*span,z*span);w*=span;d*=span;
+cub(m,w/2,0,d/2,w-.05,.015,d-.05,n%2?0xd6b895:0xe9d2b7);
+cub(m,w/2,0,0,w,.78,.1,cream);cub(m,0,0,d/2,.1,.78,d,cream);
+if(x+w/span>9.99)cub(m,w,0,d/2,.1,.45,d,cream);
+if(z+d/span>7.99)cub(m,w/2,0,d,w,.45,.1,cream);
+(s.rooms?.[''+layout()+mode3+n]||[]).forEach(a=>furniture3(m,a))})
+$('sceneNote').textContent='Этаж '+(mode3+1)+' · '+(num('area',120)/floors()).toFixed(1)+' м². Мебель берётся из раздела «Планировка».'}
+else{
+let lotData=geometry().map(([x,z,w,d],n)=>[s.objects[n].id,x,z,w,d,s.objects[n].turn]);
+if(demo){let hw=Math.sqrt(num('area',120)*1.2/floors());lotData=[[0,(W-hw)/2,(D-hw/1.2)/2,hw,hw/1.2]];if(W>24&&D>25&&W-hw>=16&&D-hw/1.2>=14)lotData.push([1,1,D-7,6,6],[3,W-6,D-10,4,8],[6,1,1,7,6])}
+let fleet=[...[...s.hers||[],...s.his||[]].map(n=>[n,false]),...[...s.bikeHer||[],...s.bikeHis||[]].map(n=>[n,true])].filter(([n])=>!n.startsWith('Не нуж'));
+for(let [id,x,z,w,d,turn] of lotData){
+let m=parent(base,x+w/2,z+d/2);if(turn){m.rotation.y=Math.PI/2;[w,d]=[d,w]}lot(m,w,d,id);
+if([16,17].includes(id)){let offset=-w/2+.1;for(let [name,bike] of [...fleet]){let need=bike?1.1:2.1;if(offset+need>w/2||d<(bike?2:4.3))continue;motor(m,offset+need/2,0,name,bike);offset+=need;fleet.splice(fleet.findIndex(a=>a[0]===name),1)}}}
+if(s.border?.length&&!s.border.includes('Без забора'))for(let j=0;j<4;j++){
+let side=j<2,W1=side?W:D,h1=s.border.includes('Высокий глухой забор')?1.75:.95,gap=options('gate').indexOf(s.gate)===j?Math.min(4,W1):0;
+for(let a of [-1,1]){let p=W1/2+a*(W1+gap)/4,L=(W1-gap)/2; cub(base,side?p:j===2?0:W,0,side?j===0?D:0:p,side?L:.16,h1,side?.16:L,s.border.includes('Живая изгородь')?leaf:0x695345)}}
+$('sceneNote').textContent=(demo?'Пример расстановки. Добавь свои объекты в разделе «Двор». ':conflict()+' ')+(fleet.length?'Для оставшейся техники добавь открытую парковку или навес. ':'')+'Размеры и внешний вид условные.'}
+let L=Math.max(W,D,4),sun=new T.DirectionalLight(0xffe6c6,2.25);
+scene.add(new T.HemisphereLight(0xfff5ec,0xb0afc9,1.9),sun);sun.position.set(L*.4,L,L*.55);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-L,right:L,top:L,bottom:-L,near:.01,far:L*4});sun.shadow.normalBias=.018;
+let draw=()=>renderer.render(scene,camera);
+function resize3(){let w=root.clientWidth,h=root.clientHeight;if(!w||!h)return;renderer.setSize(w,h);let extent=Math.hypot(W,D)*.55;camera.left=-extent*Math.max(1,w/h);camera.right=-camera.left;camera.top=extent*Math.max(1,h/w);camera.bottom=-camera.top;camera.updateProjectionMatrix();draw()}
+function reset(top){ctrl.target.set(0,0,0);camera.position.set(top?0:L*.74,top?L*1.5:L,top?.001:L*1.15);camera.zoom=top?1.18:1.04;camera.updateProjectionMatrix();ctrl.update();draw()}
+ctrl.addEventListener('change',draw);let observer=new ResizeObserver(resize3);observer.observe(root);resize3();reset(false);
+$('top3').onclick=()=>reset(true);$('home3').onclick=()=>reset(false);
+for(let k of ['zin','zout'])$(k).onclick=()=>{camera.zoom=Math.min(10,Math.max(.42,camera.zoom*(k==='zin'?1.25:.8)));camera.updateProjectionMatrix();draw()};
+unmount=()=>{observer.disconnect();ctrl.dispose();mats.forEach(m=>m.dispose());shapes.forEach(g=>g.dispose());sun.shadow.dispose();renderer.dispose();renderer.forceContextLoss();unmount=()=>{}}
+}catch(err){console.error(err);engine=null;root.innerHTML='<p>Не удалось запустить 3D. Проверь соединение и поддержку WebGL 2 в браузере.</p>'}}
+
 function clean(){
+
 let obj={},str=v=>typeof v==='string'?v.slice(0,700):'';
 for(let [k,t,v,m] of pages.flatMap(p=>p.slice(3))){
 if(m)obj[k]=Array.isArray(s[k])?s[k].filter(x=>v.split('|').includes(x)):[];
@@ -106,25 +286,27 @@ else if(str(s[k]))obj[k]=str(s[k]);
 if(str(s['x'+k]))obj['x'+k]=str(s['x'+k])}
 for(let k of Object.keys(s))if(/^(r[0-2][0-2][0-5]|note[0-7])$/.test(k))obj[k]=str(s[k]);
 if(Array.isArray(s.objects))obj.objects=s.objects.filter(a=>a&&Number.isInteger(a.id)&&items[a.id]).map(a=>{let b={id:a.id,x:Math.min(1,Math.max(0,+a.x||0)),y:Math.min(1,Math.max(0,+a.y||0)),turn:!!a.turn};for(let k of ['w','h'])if(+a[k]>=1&&+a[k]<=100)b[k]=+a[k];return b});
+obj.rooms={};
+for(let [id,list] of Object.entries(s.rooms||{}))if(/^[0-2][0-2][0-5]$/.test(id)&&Array.isArray(list))obj.rooms[id]=list.filter(a=>Array.isArray(a)&&Number.isInteger(a[0])&&furniture[a[0]]&&a.slice(1,3).length===2&&a.slice(1,3).every(n=>Number.isFinite(n)&&n>=0&&n<=200)).map(a=>[a[0],a[1],a[2],a[3]?1:0]);
 if(s.e60===true){obj.e60=true;if(s.his?.includes(special))obj.his.push(special)}s=obj}
 clean();
 const fields=pages.flatMap(p=>p.slice(3)),options=k=>fields.find(f=>f[0]==k)[2].split('|').concat(k==='his'&&s.e60?[special]:[]),eq=(k,v)=>Array.isArray(s[k])?s[k].includes(v):s[k]===v;
 function garage(k,title){
 let models=options(k),picked=s[k]||[];
-return '<div class="catalog"><h3>'+title+'</h3><div class="chips">'+picked.map(v=>'<button class="opt on" data-unpick="'+k+'" data-name="'+esc(v)+'">'+esc(v)+' ×</button>').join('')+'</div><input type="search" data-find="'+k+'" aria-label="Поиск: '+title+'" placeholder="Найти марку или модель"><div class="chips results" id="list'+k+'">'+models.map((v,j)=>'<button data-k="'+k+'" data-j="'+j+'" class="opt '+(eq(k,v)?'on':'')+'" aria-pressed="'+eq(k,v)+'">'+v+'</button>').join('')+'</div><p hidden>Нет совпадений. Впиши модель ниже.</p><input data-write="x'+k+'" maxlength="140" placeholder="Своя модель, цвет, комплектация" value="'+esc(s['x'+k])+'"></div>'}
+return '<div class="catalog"><h3>'+title+'</h3><div class="chips">'+picked.map(v=>'<button class="opt on" data-unpick="'+k+'" data-name="'+esc(v)+'">'+esc(v)+' ×</button>').join('')+'</div><input type="search" data-find="'+k+'" aria-label="Поиск: '+title+'" placeholder="Найти марку или модель"><div class="chips results" id="list'+k+'">'+models.map((v,j)=>'<button data-k="'+k+'" data-j="'+j+'" class="opt '+(eq(k,v)?'on':'')+'" aria-pressed="'+eq(k,v)+'">'+vehiclePic(v,k.startsWith('bike'))+'<span>'+v+'</span></button>').join('')+'</div><p hidden>Нет совпадений. Впиши модель ниже.</p><input data-write="x'+k+'" maxlength="140" placeholder="Своя модель, цвет, комплектация" value="'+esc(s['x'+k])+'"></div>'}
 function field([k,title,values,multi]){
 if(values===cars||values===bikes)return garage(k,title);
 if(!values)return '<h3>'+title+'</h3>'+memo(k);
 let number=['area','size'].includes(k);
-return '<h3>'+title+'</h3><div class="'+(k=='where'?'scenes':k=='layout'?'layouts':'chips')+'">'+values.split('|').map((v,j)=>'<button data-k="'+k+'" data-j="'+j+'" class="opt '+(eq(k,v)?'on':'')+'" aria-pressed="'+eq(k,v)+'">'+(k=='where'?landscape(j)+'<span>'+v+'</span>':(k=='layout'?plan(j,0,true):'')+v)+'</button>').join('')+'</div>'+(k=='layout'?floorUI():k=='floors'?'':number?'<input type="number" min="1" max="9999" data-write="'+k+'" aria-label="'+title+'" placeholder="Свой размер" value="'+esc(s[k])+'">':'<input data-write="x'+k+'" aria-label="Свой вариант — '+title+'" maxlength="140" placeholder="Свой вариант или уточнение" value="'+esc(s['x'+k])+'">')}
+return '<h3>'+title+'</h3><div class="'+(k=='vehicles'?'moreVehicles':k=='where'?'scenes':k=='layout'?'layouts':'chips')+'">'+values.split('|').map((v,j)=>'<button data-k="'+k+'" data-j="'+j+'" class="opt '+(eq(k,v)?'on':'')+'" aria-pressed="'+eq(k,v)+'">'+(k=='vehicles'?extraPic(v,j)+v:k=='where'?landscape(j)+'<span>'+v+'</span>':(k=='layout'?plan(j,0,true):'')+v)+'</button>').join('')+'</div>'+(k=='layout'?floorUI():k=='floors'?'':number?'<input type="number" min="1" max="9999" data-write="'+k+'" aria-label="'+title+'" placeholder="Свой размер" value="'+esc(s[k])+'">':'<input data-write="x'+k+'" aria-label="Свой вариант — '+title+'" maxlength="140" placeholder="Свой вариант или уточнение" value="'+esc(s['x'+k])+'">')}
 function memo(k){return '<textarea aria-label="Пожелания" maxlength="700" data-write="'+k+'" placeholder="Напиши своими словами…">'+esc(s[k])+'</textarea>'}
 const types=['Кухня-гостиная','Спальня','Детская','Ванная','Холл','Кабинет','Гостиная','Кухня','Гардероб','Кладовая','Постирочная','Гостевая','Мастерская','Кинотеатр','Спортзал','Библиотека','Лестница','Санузел'];
 const plans=[[[0,0,6,6,0],[6,0,4,4,1],[6,4,4,4,2],[0,6,3,2,3],[3,6,3,2,4]],[[0,0,3,5,1],[3,0,4,6,0],[7,0,3,5,2],[0,5,3,3,3],[3,6,4,2,4],[7,5,3,3,5]],[[0,0,4,4,7],[0,4,4,4,6],[4,0,3,5,1],[7,0,3,5,2],[4,5,3,3,4],[7,5,3,3,3]]];
 const layout=()=>options('layout').indexOf(s.layout),floors=()=>[1,2,3].includes(+s.floors)?+s.floors:1;
 function room(j,f,n){return types[s['r'+j+f+n]]||types[f&&n===0?11:plans[j][n][4]]}
 function plan(j,f,mini=false){
-return '<svg class="draw" viewBox="-4 -4 508 408" xmlns="http://www.w3.org/2000/svg"><rect x="-4" y="-4" width="508" height="408" fill="#121411"/>'+plans[j].map(([x,y,w,h,t],n)=>{let name=mini?types[t]:room(j,f,n),a=w*50,b=h*50,l=a/2;let bed=/Спальня|Детская|Гостевая/.test(name),kitch=name.includes('Кухня');return '<g transform="translate('+x*50+' '+y*50+')"><rect width="'+a+'" height="'+b+'" fill="'+(bed?'#392d30':'#23261f')+'" stroke="#e1c592" stroke-width="4"/><g stroke="#a79577" stroke-width="2" fill="none" transform="translate('+(l-35)+' 10)">'+(bed?'<rect width="70" height="67" rx="4"/><path d="M0 22H70M35 0V22"/>':kitch?'<path d="M0 0H82V13H12V49H0Z"/><rect x="24" y="24" width="50" height="26" rx="5"/>':name=='Ванная'?'<rect width="70" height="27" rx="13"/>':'<rect width="70" height="24" rx="4"/><path d="M12 0V24M58 0V24"/>')+'</g><text text-anchor="middle" fill="#fff3db" x="'+l+'" y="'+(b*.65)+'" font-size="'+(mini?21:17)+'">'+esc(name)+'</text>'+(!mini&&s.area?'<text text-anchor="middle" fill="#e4b7bc" x="'+l+'" y="'+(b*.65+23)+'" font-size="16">'+(num('area',0)*w*h/80/floors()).toFixed(1)+' м²</text>':'')+'</g>'}).join('')+'</svg>'}
-function floorUI(){let j=layout();if(j<0)return '';floor=Math.min(floor,floors()-1);return '<div class="panel"><div class="chips">'+Array.from({length:floors()},(_,f)=>'<button data-floor="'+f+'" class="'+(f==floor?'on':'')+'">'+(f+1)+' этаж</button>').join('')+'</div>'+plan(j,floor)+'<p>'+(s.area?'Площади распределены поровну между этажами.':'Укажи площадь в разделе «Дом», чтобы увидеть метраж.')+'</p>'+plans[j].map((r,n)=>'<label class="row" style="margin-top:8px">Зона '+(n+1)+'<select data-write="r'+j+floor+n+'">'+types.map((t,z)=>'<option value="'+z+'" '+(room(j,floor,n)==t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join('')+'</div>'}
+return '<svg class="draw" viewBox="-4 -4 508 408" xmlns="http://www.w3.org/2000/svg"><rect x="-4" y="-4" width="508" height="408" fill="#121411"/>'+plans[j].map(([x,y,w,h,t],n)=>{let name=mini?types[t]:room(j,f,n),a=w*50,b=h*50,l=a/2;let bed=/Спальня|Детская|Гостевая/.test(name),kitch=name.includes('Кухня');return '<g '+(!mini&&i===3?'data-zone="'+n+'" style="cursor:pointer"':'')+' transform="translate('+x*50+' '+y*50+')"><rect width="'+a+'" height="'+b+'" fill="'+(!mini&&i===3&&zone===n?'#67483f':bed?'#392d30':'#23261f')+'" stroke="#e1c592" stroke-width="4"/><g stroke="#a79577" stroke-width="2" fill="none" transform="translate('+(l-35)+' 10)">'+(bed?'<rect width="70" height="67" rx="4"/><path d="M0 22H70M35 0V22"/>':kitch?'<path d="M0 0H82V13H12V49H0Z"/><rect x="24" y="24" width="50" height="26" rx="5"/>':name=='Ванная'?'<rect width="70" height="27" rx="13"/>':'<rect width="70" height="24" rx="4"/><path d="M12 0V24M58 0V24"/>')+'</g><text text-anchor="middle" fill="#fff3db" x="'+l+'" y="'+(b*.65)+'" font-size="'+(mini?21:17)+'">'+esc(name)+'</text>'+(!mini&&s.area?'<text text-anchor="middle" fill="#e4b7bc" x="'+l+'" y="'+(b*.65+23)+'" font-size="16">'+(num('area',0)*w*h/80/floors()).toFixed(1)+' м²</text>':'')+'</g>'}).join('')+'</svg>'}
+function floorUI(){let j=layout();if(j<0)return '';floor=Math.min(floor,floors()-1);zone=Math.min(zone,plans[j].length-1);return '<div class="panel"><div class="chips">'+Array.from({length:floors()},(_,f)=>'<button data-floor="'+f+'" class="'+(f==floor?'on':'')+'">'+(f+1)+' этаж</button>').join('')+'</div>'+plan(j,floor)+'<div id="furnish">'+furnishUI()+'</div><h3>Назначение комнат</h3><p>'+(s.area?'Площади распределены поровну между этажами.':'Укажи площадь в разделе «Дом», чтобы увидеть метраж.')+'</p>'+plans[j].map((r,n)=>'<label class="row" style="margin-top:8px">Зона '+(n+1)+'<select data-write="r'+j+floor+n+'">'+types.map((t,z)=>'<option value="'+z+'" '+(room(j,floor,n)==t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join('')+'</div>'}
 function dimensions(){let ratio=[1,.72,.44,1.8][options('shape').indexOf(s.shape)]||1,w=Math.sqrt(num('size',10)*100*ratio),h=w/ratio;return [w,h]}
 function box(n){let a=s.objects[n],m=items[a.id],w=a.w||m[1],h=a.h||m[2];if(!a.id&&s.area){w=Math.sqrt(num('area',120)*1.2/floors());h=w/1.2}return a.turn?[h,w]:[w,h]}
 function geometry(){let [w,h]=dimensions();return (s.objects||[]).map((a,n)=>{let [b,c]=box(n);return [Math.max(0,w-b)*a.x,Math.max(0,h-c)*a.y,b,c]})}
@@ -137,36 +319,37 @@ return svg+'<g id="objects">'+mapParts(readonly)+'</g></svg>'}
 function conflict(){let g=geometry();return g.some((_,n)=>overlaps(g,n))?'Есть пересечения или объект больше участка.':''}
 function summary(){let out='';
 pages.slice(0,8).forEach(([name,,, ...fs],idx)=>{let lines=fs.map(([k,t])=>{let v=[Array.isArray(s[k])?s[k].join(', '):s[k],s['x'+k]].filter(Boolean).join(' · ');return v?'<div class="summary"><b>'+t+'</b> — '+esc(v)+'</div>':''}).join('');
-if(idx==3&&layout()>=0)for(let f=0;f<floors();f++)lines+='<div class="panel">'+(f+1)+' этаж'+plan(layout(),f)+'</div>';
+if(idx==3&&layout()>=0)for(let f=0;f<floors();f++)lines+='<div class="panel">'+(f+1)+' этаж'+plan(layout(),f)+plans[layout()].map((_,n)=>{let a=s.rooms?.[''+layout()+f+n];return a?.length?'<p>'+room(layout(),f,n)+' · '+a.map(t=>furniture[t[0]][0]).join(', ')+'</p>':''}).join('')+'</div>';
 if(idx==4&&s.objects?.length)lines+='<div class="panel">'+drawing(true)+s.objects.map((a,n)=>(n+1)+'. '+items[a.id][0]+' '+box(n).map(x=>+x.toFixed(1)).join(' × ')+' м').join(', ')+'<p class="warn">'+conflict()+'</p><p>Эскиз, размеры ориентировочные.</p></div>';
 if(s['note'+idx])lines+='<p class="summary">'+esc(s['note'+idx])+'</p>';
 if(lines)out+='<section><div class="row"><h2>'+name+'</h2><button data-page="'+idx+'">Изменить</button></div>'+lines+'</section>'});
 return (out||'<p class="panel">Выбери что-нибудь в разделах выше. Здесь соберётся твой проект.</p>')+'<div class="chips noPrint"><button class="primary" id="share">Поделиться проектом</button><button id="copy">Скопировать ссылку</button><button id="print">Печать / PDF</button><button id="reset">'+(shared?'Вернуться к своему':'Начать заново')+'</button></div><p class="noPrint">Ссылка содержит твои ответы. Отправляй её только тому, кому хочешь показать проект. После изменений создай новую ссылку.</p><textarea id="manual" hidden readonly></textarea>'}
-function render(){ $('body').classList.toggle('yard',i===4);$('hero').style.display=i===0?'grid':'none';
+function render(){unmount(); $('body').classList.toggle('yard',i===4);$('hero').style.display=i===0?'grid':'none';
 let [name,title,help,...fs]=pages[i];$('tabs').innerHTML=pages.map(([label],n)=>'<button data-page="'+n+'" class="'+(n===i?'on':'')+'">'+label+'</button>').join('');
 let b=$('tabs').children[i];$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-1;
-$('body').innerHTML='<small class="tag">0'+(i+1)+' / 09 · '+name+'</small>'+(i===6?'<button id="key" aria-label="Ключ от гаража"><svg width="29" height="18" viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M14 8H30V14M24 8V12"/></svg></button>':'')+'<h2>'+title+'</h2><p>'+help+'</p>'+(i===8?summary():(i===4?yard():fs.map(field).join(''))+(i<7?'<h3>Что ещё важно?</h3>'+memo('note'+i):''));
-if(i===4)info();$('prev').disabled=i===0;$('next').textContent=i===8?'К началу':i===7?'Собрать проект':'Дальше';$('status').textContent=shared?'Копия по ссылке':(i+1)+' из 9'}
+$('body').innerHTML='<small class="tag">'+String(i+1).padStart(2,"0")+' / 10 · '+name+'</small>'+(i===6?'<button id="key" aria-label="Ключ от гаража"><svg width="29" height="18" viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M14 8H30V14M24 8V12"/></svg></button>':'')+'<h2>'+title+'</h2><p>'+help+'</p>'+(i===9?slide3():i===8?summary():(i===4?yard():fs.map(field).join(''))+(i<7?'<h3>Что ещё важно?</h3>'+memo('note'+i):''));
+if(i===9)mount3();if(i===4)info();$('prev').disabled=i===0;$('next').textContent=i===9?'К началу':i===8?'Открыть 3D':i===7?'Собрать проект':'Дальше';$('status').textContent=shared?'Копия по ссылке':(i+1)+' из 10'}
 function go(n){i=n;render();if(!i)scrollTo(0,0);else (i===4?$('body'):$('tabs')).scrollIntoView({block:'start'})}
 function update(){save();render()}
 function read(el){let k=el.dataset.write;if(!k)return;let val=el.value;if(el.type=='number'&&val&&(!el.validity.valid||+val<1))return;s[k]=val;save()}
 document.oninput=e=>{if(e.target.dataset.find){let l=$('list'+e.target.dataset.find),cleanText=x=>x.toLowerCase().replace(/[^a-zа-я0-9]/g,'');for(let el of l.children)el.hidden=!cleanText(el.textContent).includes(cleanText(e.target.value));l.nextElementSibling.hidden=!!l.querySelector('button:not([hidden])');l.scrollTop=0;return}if(e.target.tagName!='SELECT')read(e.target)};
-document.onchange=e=>{let el=e.target;if(el.id==='object'){selected=+el.value;refresh()}else if(el.dataset.dim){if(el.validity.valid&&+el.value>0)resize(el.dataset.dim,+el.value);else refresh()}else if(el.tagName=='SELECT'||el.type=='number'){read(el);render()}};
-document.onclick=async e=>{let b=e.target.closest('button');if(!b)return;let {page,k,j,add:id,floor:f}=b.dataset;
-if(page!=null)return go(+page);if(id!=null)return add(+id);if(b.dataset.move!=null)return move(+b.dataset.move);if(f!=null){floor=+f;return render()}
+document.onchange=e=>{let el=e.target;if(el.id==='zone'){zone=+el.value;picked=-1;fhist=[];return render()}else if(el.id==='object'){selected=+el.value;refresh()}else if(el.dataset.dim){if(el.validity.valid&&+el.value>0)resize(el.dataset.dim,+el.value);else refresh()}else if(el.tagName=='SELECT'||el.type=='number'){read(el);render()}};
+document.onclick=async e=>{let z=e.target.closest('[data-zone]');if(z){zone=+z.dataset.zone;picked=-1;fhist=[];render();$('furnish').scrollIntoView({block:'start'});return}let b=e.target.closest('button');if(!b)return;let {page,k,j,add:id,floor:f}=b.dataset;
+if(b.dataset.mode!=null){mode3=+b.dataset.mode;return render()}if(b.dataset.ract)return fAction(b.dataset.ract);
+if(page!=null)return go(+page);if(id!=null)return add(+id);if(b.dataset.move!=null)return move(+b.dataset.move);if(f!=null){floor=+f;picked=-1;fhist=[];return render()}
 if(b.dataset.unpick){let id=b.dataset.unpick;s[id]=s[id].filter(v=>v!==b.dataset.name);return update()}
-if(k){let v=options(k)[j];if($('list'+k)){let a=s[k]||[],none=x=>x.startsWith('Не нуж');s[k]=a.includes(v)?a.filter(t=>t!==v):none(v)?[v]:[...a.filter(t=>!none(t)),v];save();let c=b.closest('.catalog'),top=c.getBoundingClientRect().top;c.outerHTML=garage(k,fields.find(f=>f[0]==k)[1]);let fresh=$('list'+k).closest('.catalog');scrollBy(0,fresh.getBoundingClientRect().top-top);return}if(fields.find(a=>a[0]==k)[3]){let a=s[k]||[];s[k]=a.includes(v)?a.filter(t=>t!==v):[...a,v]}else s[k]=s[k]===v?'':v;return update()}
+if(k){if(k==='layout'){zone=0;picked=-1;fhist=[]}let v=options(k)[j];if($('list'+k)){let a=s[k]||[],none=x=>x.startsWith('Не нуж');s[k]=a.includes(v)?a.filter(t=>t!==v):none(v)?[v]:[...a.filter(t=>!none(t)),v];save();let c=b.closest('.catalog'),top=c.getBoundingClientRect().top;c.outerHTML=garage(k,fields.find(f=>f[0]==k)[1]);let fresh=$('list'+k).closest('.catalog');scrollBy(0,fresh.getBoundingClientRect().top-top);return}if(fields.find(a=>a[0]==k)[3]){let a=s[k]||[];s[k]=a.includes(v)?a.filter(t=>t!==v):[...a,v]}else s[k]=s[k]===v?'':v;return update()}
 switch(b.id){case 'key':if(s.e60||++taps>=3){s.e60=true;save();$('secret').showModal()}else toast(taps===1?'В замке что-то щёлкнуло…':'Ещё один поворот ♡');break;
 case 'keep':s.his=[...new Set([...(s.his||[]).filter(v=>v!=='Не нужна'),special])];$('secret').close();update();$('listhis').closest('.catalog').scrollIntoView();break;
 case 'leave':$('secret').close();update();break;
-case 'result':go(8);break;case 'next':go((i+1)%9);break;case 'prev':go(Math.max(0,i-1));break;
+case 'result':go(8);break;case 'next':go((i+1)%10);break;case 'prev':go(Math.max(0,i-1));break;
 case 'plus':picker();break;
 case 'step':step=step===.5?.1:step===.1?1:.5;refresh();break;
 case 'undo':if(e.detail===0||performance.now()-lastUndo>600)undoOnce();break;
 case 'rotate':resize('turn',!s.objects[selected].turn);break;
 case 'remove':{let before=snapshot();s.objects.splice(selected,1);selected=Math.max(0,selected-1);remember(before);break}
 case 'print':window.print();break;
-case 'reset':if(shared){location.hash='';location.reload()}else if(confirm('Удалить свои ответы с этого устройства и начать заново?')){s={};undoStack=[];selected=floor=0;save();go(0)}break;
+case 'reset':if(shared){location.hash='';location.reload()}else if(confirm('Удалить свои ответы с этого устройства и начать заново?')){s={};picked=-1;zone=0;fhist=[];undoStack=[];selected=floor=0;save();go(0)}break;
 case 'share':case 'copy':{let url=(location.protocol=='file:'?'https://aelz1233.github.io/how-to-fish-color-tool/home/':location.href.split('#')[0])+'#p='+pack();
 if(b.id==='share'&&navigator.share)try{await navigator.share({title:'Наш будущий дом',url});return}catch(err){if(err.name==='AbortError')return}
 try{await navigator.clipboard.writeText(url);toast('Ссылка скопирована')}catch{$('manual').hidden=false;$('manual').value=url;$('manual').select();toast('Скопируй выделенную ссылку')}}}}
