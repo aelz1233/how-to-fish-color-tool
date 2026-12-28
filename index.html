@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Лично в руки ♡</title>
+<style>body{background:radial-gradient(ellipse at top,#fff9f9,#ffdce7);color:#893653;display:grid;place-items:center;min-height:100svh;margin:0;text-align:center;font:20px/1.5 Georgia}b{display:block;font-size:64px;animation:pulse 1.6s ease infinite}main{padding:24px}@keyframes pulse{50%{transform:scale(1.15)}}button{padding:14px 22px;background:#90344f;color:white;border:0;border-radius:30px;font-size:16px}</style>
+<main><b>♡</b><p id="msg" role="status">Открываю письмо…</p><button hidden onclick="location.reload()">Попробовать ещё раз</button></main>
+<script>
+(async()=>{
+const hex=location.hash.slice(1).split("/")[0],msg=document.getElementById('msg');
+if(!/^[a-f0-9]{64}$/.test(hex)){msg.textContent='Открой полную ссылку из сообщения ♡';return}
+try{
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt']);
+const data=new Uint8Array(21878741);let next=0,done=0;
+async function download(){while(next<28){let n=next++;let r=await fetch('./part-'+n+'.bin');if(!r.ok)throw Error();data.set(new Uint8Array(await r.arrayBuffer()),n*786432);msg.textContent='Открываю письмо… '+Math.round(++done/28*100)+'%'}}
+await Promise.all(Array.from({length:5},download));
+const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
+const html=new TextDecoder().decode(raw).replace('location.hash.slice(1))?location.hash.slice(1)','location.hash.split("/")[1])?location.hash.split("/")[1]').replaceAll('location.hash=\x27','location.hash=\x27'+hex+'/').replaceAll('href="#','href="#'+hex+'/').replace("a.hash==='#'+id","a.hash==='#'+location.hash.split('/')[0].slice(1)+'/'+id");
+document.open();document.write(html);document.close();
+}catch{msg.textContent='Не получилось открыть письмо. Проверь интернет и полную ссылку.';document.querySelector('button').hidden=false}
+})();
+</script></html>
