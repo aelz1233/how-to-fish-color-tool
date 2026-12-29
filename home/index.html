@@ -1971,6 +1971,18 @@
       font-size: 22px;
     }
     #light3[aria-pressed=true] {color:var(--gold);background:#302921}
+    .panel:has(#partition){scroll-margin-top:106px}
+    #partition {padding: 14px 0 20px;margin-bottom:18px;border-bottom:1px solid #393838}
+    #partition p {font-size:14px;line-height:1.55;color:#c1bdb5;margin:12px 0}
+    #floorMap {touch-action:none;cursor:grab;max-height:49svh}
+    #floorMap:active {cursor:grabbing}
+    #floorMeasure {font-size:14px;font-variant-numeric:tabular-nums;color:#e9c993;margin:12px 0;min-height:22px}
+    .partRow {display:flex;align-items:center;gap:8px;margin:10px 0}
+    .partRow span {flex:1}
+    .partRow select {min-width:0;flex:1}
+    #partition .partRow button {min-width:46px;min-height:44px}
+    #wallDetails summary {cursor:pointer;padding:12px 0;color:#ddd3c4}
+    #partition button:disabled {opacity:.4}
     #canvas #objects.active path {
       pointer-events: none;
     }
@@ -2502,7 +2514,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return item[3] % 2 ? [b, a] : [a, b];
     }
     function spanOf() {
-      return plans[layout()][zone].slice(2, 4).map((n) => n * unit());
+      return footprint(layout(),floor)[zone].slice(2, 4).map((n) => n * unit());
     }
     function sprite(a, n) {
       let [w, d] = sizeOf(a),
@@ -2642,6 +2654,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function fRefresh() {
       if ($("furnish")) $("furnish").innerHTML = furnishUI();
+      if ($("floorMap")) $("floorMap").innerHTML=floorSketch(layout(),floor,true);
     }
     function fSave(arr) {
       s.rooms ??= {};
@@ -3254,7 +3267,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let base = parent(scene, -W / 2, -D / 2);
         cub(base, W / 2, -0.44, D / 2, W, 0.44, D, inside ? 0xcfad8c : 0x495737);
         if (inside) {
-          plans[layout()].forEach(([x, z, w, d], n) => {
+          footprint(layout(),mode3).forEach(([x, z, w, d], n) => {
             let m = parent(base, x * span, z * span);
             w *= span;
             d *= span;
@@ -3990,6 +4003,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function render() {
       unmount();
+      partitionDrag=null;
       drag = null;
       moving = null;
       fd = null;
@@ -4698,6 +4712,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             for (let k of ["w", "h"]) if (+a[k] >= 1 && +a[k] <= 100) b[k] = +a[k];
             return b;
           });
+      obj.partitions={};
+      for(const [key,rows] of Object.entries(s.partitions||{}))
+        if(/^[0-2][0-2]$/.test(key)&&validPlan(rows,plans[+key[0]].length))obj.partitions[key]=rows;
       obj.routes = loadRoutes(s.routes);
       obj.rooms = {};
       for (let [id, list] of Object.entries(s.rooms || {}))
@@ -4718,7 +4735,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       s = obj;
     }
-    clean();
+
     const fields = pages.flatMap((p) => p.slice(3)),
       options = (k) =>
         fields
@@ -4838,7 +4855,193 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function room(j, f, n) {
       return types[s["r" + j + f + n]] || types[f && n === 0 ? 11 : plans[j][n][4]];
     }
+    const floorKey = () => ""+layout()+floor;
+    const footprint = (j,f) => s.partitions?.[""+j+f] || plans[j].map(r=>r.slice(0,4));
+    let partitionDrag = null;
+    const floorHistory = new Map();
+    function validPlan(rows,count){
+      if(!Array.isArray(rows)||rows.length!==count) return false;
+      let total=0;
+      for(let n=0;n<count;n++){
+        const a=rows[n];
+        if(!Array.isArray(a)||a.length!==4||!a.every(x=>Number.isFinite(x)&&Number.isInteger(4*x)))return false;
+        const [x,y,w,h]=a;
+        if(x<0||y<0||w<1.5||h<1.5||x+w>10||y+h>8)return false;
+        total+=w*h;
+        for(let j=0;j<n;j++){
+          const [u,v,b,d]=rows[j];
+          if(x<u+b&&u<x+w&&y<v+d&&v<y+h)return false;
+        }
+      }
+      return total===80;
+    }
+    function blockedRoom(rows){
+      return rows.findIndex(([x,y,w,h],n)=>(s.rooms?.[floorKey()+n]||[]).some(a=>{
+        const [b,d]=sizeOf(a);
+        return a[1]+b>w*unit()+.0001||a[2]+d>h*unit()+.0001;
+      }));
+    }
+    // Move the entire connected divider, including all rooms on either side of a T-junction.
+    function divider(rows,n,side){
+      const axis=side%2, cross=1-axis, r=rows[n], pos=r[axis]+(side>1?r[axis+2]:0);
+      if(pos===0||pos===(axis?8:10))return;
+      let start=r[cross],end=start+r[cross+2],changed=true;
+      const edges=new Map();
+      while(changed){
+        changed=false;
+        rows.forEach((v,k)=>{
+          if(edges.has(k)||v[cross]>=end||v[cross]+v[cross+2]<=start)return;
+          if(v[axis]!==pos && v[axis]+v[axis+2]!==pos)return;
+          edges.set(k,v[axis]===pos);
+          start=Math.min(start,v[cross]);end=Math.max(end,v[cross]+v[cross+2]);changed=true;
+        });
+      }
+      let low=-Infinity,high=Infinity;
+      edges.forEach((leading,k)=>{
+        const free=rows[k][axis+2]-1.5;
+        if(leading)high=Math.min(high,free);else low=Math.max(low,-free);
+      });
+      return {axis,pos,start,end,edges,low,high};
+    }
+    function shifted(rows,line,delta){
+      const copy=rows.map(r=>r.slice()),a=line.axis;
+      const dx=Math.max(line.low,Math.min(line.high,Math.round(delta*4)/4));
+      line.edges.forEach((leading,n)=>{
+        if(leading)copy[n][a]+=dx;
+        copy[n][a+2]+=leading?-dx:dx;
+      });
+      return copy;
+    }
+    function exchanged(rows,n,k){
+      const next=rows.slice();
+      [next[n],next[k]]=[next[k],next[n]];
+      return next;
+    }
+    function setFloor(rows,undo=false){
+      const key=floorKey(),current=footprint(layout(),floor),history=floorHistory.get(key)||[];
+      if(!validPlan(rows,current.length))return;
+      const bad=blockedRoom(rows);
+      if(bad!==-1){
+        toast("Не помещается мебель в комнате «"+room(layout(),floor,bad)+"». Сначала передвинь её.");
+      }else if(JSON.stringify(rows)!==JSON.stringify(current)){
+        if(undo)history.pop();
+        else {history.push(current);if(history.length>30)history.shift();}
+        floorHistory.set(key,history);
+        (s.partitions??={})[key]=rows;
+        fhist=[];picked=-1;save();
+      }
+      refreshFloor();
+    }
+    const sides=["Левая","Верхняя","Правая","Нижняя"];
+    function floorSketch(j,f,edit,rows=footprint(j,f),over=-1,line=null){
+      const focus=edit?zone:-1;
+      const rects=rows.map(([x,y,w,h],n)=>{
+        const a=w*50,b=h*50,name=room(j,f,n),sz=Math.min(19,(a-10)/(.59*name.length));
+        const active=n===focus, target=n===over&&n!==focus;
+        const pieces=(s.rooms?.[""+j+f+n]||[]).map(item=>{
+          const [u,v]=sizeOf(item),k=50/unit();
+          if(item[1]+u>w*unit()+.0001||item[2]+v>h*unit()+.0001)return "";
+          return '<rect x="'+item[1]*k+'" y="'+item[2]*k+'" width="'+u*k+'" height="'+v*k+'" fill="#a28d7733" stroke="#bea78977" stroke-width="1.5"/>';
+        }).join("");
+        return `<g data-room="${n}" transform="translate(${50*x} ${50*y})">
+          <rect width="${a}" height="${b}" fill="${target?'#80545d':active?'#514235':'#242527'}" stroke="#c9bcaa" stroke-width="3"/>${pieces}
+          <g text-anchor="middle" pointer-events="none" style="paint-order:stroke;stroke-width:3;stroke:${active?'#514235':'#242527'}">
+          <text x="${a/2}" y="${b/2-3}" fill="#f3eadc" font-size="${sz}">${esc(name)}</text>
+          <text x="${a/2}" y="${b/2+18}" fill="${active?'#ffdab0':'#c3b5a4'}" font-size="15">${(w*h*unit()**2).toFixed(1)} м²</text></g></g>`;
+      }).join("");
+      if(!edit)return rects;
+      let [x,y,w,h]=rows[zone];
+      return rects+sides.map((label,k)=>{
+        const edge=divider(rows,zone,k);
+        if(!edge)return "";
+        const a=(x+(k===2?w:k%2?w/2:0))*50,b=(y+(k===3?h:k%2?0:h/2))*50;
+        return `<g data-edge="${k}" transform="translate(${a} ${b}) rotate(${90*(k%2)})" style="cursor:${k%2?'ns':'ew'}-resize">
+          <circle r="26" fill="transparent"/><rect x="-9" y="-19" width="18" height="38" rx="4" fill="#e2bf8e" stroke="#191919" stroke-width="2"/><path d="M-2 -8v16M2 -8v16" stroke="#3b2a1c" stroke-width="1.7"/></g>`;
+      }).join("")+(line?`<path pointer-events="none" d="M${line.pos*50} ${line.start*50}V${line.end*50}" transform="${line.axis?'matrix(0 1 1 0 0 0)':'matrix(1 0 0 1 0 0)'}" stroke="#ebafbd" stroke-width="4"/>`:"");
+    }
+    function floorEditor(){
+      const j=layout(),rows=footprint(j,floor),history=floorHistory.get(floorKey());
+      const distances=rows[zone].slice(2).map(x=>(x*unit()).toFixed(2)).join(" × ");
+      return `<div class="row"><h3>План этажа</h3><button id="floorPreview">3D</button><button data-part="undo" ${history?.length?"":"disabled"}>Отменить</button></div>
+        <p>Перетащи комнату на другую, чтобы поменять их местами. Потяни за золотую ручку, чтобы сдвинуть стену.</p>
+        <svg id="floorMap" class="draw" viewBox="-5 -5 510 410" aria-label="Расположение комнат">${floorSketch(j,floor,true)}</svg>
+        <div id="floorMeasure">${esc(room(j,floor,zone))} · ${distances} м</div>
+        <div class="partRow"><select id="swapRoom" aria-label="С какой комнатой поменять местами">${rows.map((r,n)=>n===zone?"":`<option value="${n}">${n+1}. ${esc(room(j,floor,n))}</option>`).join("")}</select><button data-part="swap">Поменять</button></div>
+        <details id="wallDetails"><summary>Стены и отражение плана</summary>
+          <p>Шаг ${(unit()*.25).toFixed(2)} м${s.area?"":" · пример на 120 м²"}</p>
+          ${sides.map((name,k)=>{
+            const line=divider(rows,zone,k);
+            if(!line)return "";
+            return `<div class="partRow"><span>${name} стена</span><button data-part="minus" data-side="${k}" ${line.low===0?"disabled":""}>${k%2?"↑":"←"}</button><button data-part="plus" data-side="${k}" ${line.high===0?"disabled":""}>${k%2?"↓":"→"}</button></div>`;
+          }).join("")}
+          <div class="partRow"><button data-part="x">Лево ↔ право</button><button data-part="y">Верх ↔ низ</button></div>
+          <button data-part="reset">Вернуть исходный план этажа</button>
+        </details>`;
+    }
+    function refreshFloor(){
+      if(!$("partition"))return;
+      const open=$("wallDetails")?.open;
+      $("partition").innerHTML=floorEditor();$("wallDetails").open=!!open;
+      fRefresh();
+    }
+    function partitionAction(action,side){
+      const rows=footprint(layout(),floor);
+      if(action==="swap")return setFloor(exchanged(rows,zone,+$("swapRoom").value));
+      if(action==="undo")return setFloor(floorHistory.get(floorKey())?.at(-1),true);
+      if(action==="reset")return setFloor(plans[layout()].map(r=>r.slice(0,4)));
+      if(action==="x"||action==="y")return setFloor(rows.map(([x,y,w,h])=>[action==="x"?10-x-w:x,action==="y"?8-y-h:y,w,h]));
+      setFloor(shifted(rows,divider(rows,zone,side),action==="plus"?.25:-.25));
+    }
+    function floorPoint(e){
+      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($("floorMap").getScreenCTM().inverse());
+      return [p.x/50,p.y/50];
+    }
+    document.addEventListener("pointerdown",e=>{
+      const map=e.target.closest("#floorMap");
+      if(!map||!e.isPrimary||e.button!==0)return;
+      const edge=e.target.closest("[data-edge]"),cell=e.target.closest("[data-room]");
+      if(!edge&&!cell)return;
+      if(cell&&zone!==+cell.dataset.room){zone=+cell.dataset.room;picked=-1;fhist=[];}
+      const rows=footprint(layout(),floor);
+      partitionDrag={id:e.pointerId,map,start:floorPoint(e),rows,side:edge?+edge.dataset.edge:-1,over:zone};
+      map.setPointerCapture(e.pointerId);
+      map.innerHTML=floorSketch(layout(),floor,true,rows);
+      e.preventDefault();
+    });
+    function updatePartition(e){
+      const t=partitionDrag;
+      if(!t||t.id!==e.pointerId||t.map!==$("floorMap"))return;
+      const pt=floorPoint(e);
+      if(t.side>=0){
+        const edge=divider(t.rows,zone,t.side),a=edge.axis;
+        const next=shifted(t.rows,edge,pt[a]-t.start[a]);
+        if(blockedRoom(next)!==-1){$("floorMeasure").textContent="Дальше мешает мебель";return;}
+        t.next=next;
+        $("floorMeasure").textContent=next[zone].slice(2).map(x=>(x*unit()).toFixed(2)).join(" × ")+" м";
+        t.map.innerHTML=floorSketch(layout(),floor,true,next,-1,divider(next,zone,t.side));
+      }else{
+        const hit=t.rows.findIndex(([x,y,w,h])=>pt[0]>=x&&pt[0]<x+w&&pt[1]>=y&&pt[1]<y+h);
+        if(hit===t.over)return;
+        t.over=hit;
+        $("floorMeasure").textContent=hit>=0&&hit!==zone?room(layout(),floor,zone)+" ↔ "+room(layout(),floor,hit):"Выбери другую комнату";
+        t.map.innerHTML=floorSketch(layout(),floor,true,t.rows,hit);
+      }
+    }
+    document.addEventListener("pointermove",updatePartition);
+    document.addEventListener("pointerup",e=>{
+      const t=partitionDrag;
+      if(!t||t.id!==e.pointerId)return;
+      updatePartition(e);partitionDrag=null;
+      if(t.map!==$("floorMap"))return;
+      if(t.side>=0&&t.next)return setFloor(t.next);
+      if(t.side<0&&t.over>=0&&t.over!==zone)return setFloor(exchanged(t.rows,zone,t.over));
+      refreshFloor();
+    });
+    document.addEventListener("pointercancel",e=>{
+      if(partitionDrag?.id===e.pointerId){partitionDrag=null;refreshFloor();}
+    });
     function plan(j, f, mini = false) {
+      if(!mini)return '<svg class="draw" viewBox="-5 -5 510 410">'+floorSketch(j,f,false)+'</svg>';
       return (
         '<svg class="draw" viewBox="-4 -4 508 408" xmlns="http://www.w3.org/2000/svg"><rect x="-4" y="-4" width="508" height="408" fill="#121411"/>' +
         plans[j]
@@ -4916,7 +5119,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             " этаж</button>",
         ).join("") +
         "</div>" +
-        plan(j, floor) +
+        '<div id="partition">'+floorEditor()+'</div>' +
         '<div id="furnish">' +
         furnishUI() +
         "</div><h3>Назначение комнат</h3><p>" +
@@ -5167,6 +5370,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (el.id === "routeWidth") r.width = Math.min(10, Math.max(0.5, +el.value || 1.2));
         });
       }
+      if(el.id==="swapRoom")return;
       if (el.id === "zone") {
         zone = +el.value;
         picked = -1;
@@ -5196,6 +5400,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       let b = e.target.closest("button");
       if (!b) return;
       let { page, k, j, add: id, floor: f } = b.dataset;
+      if(b.id==="floorPreview"){mode3=floor;go(9);return;}
+      if(page==="3"&&i===9&&layout()>=0){
+        if(mode3>=0)floor=mode3;
+        picked=-1;fhist=[];
+        go(3);$("partition").parentElement.scrollIntoView({block:"start"});return;
+      }
+      if(b.dataset.part)return partitionAction(b.dataset.part,+b.dataset.side);
       if (b.id === "sections") {
         $("menuList").showModal();
         return;
@@ -5251,7 +5462,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           let a = s[k] || [];
           s[k] = a.includes(v) ? a.filter((t) => t !== v) : [...a, v];
         } else s[k] = s[k] === v ? "" : v;
-        if (k === "layout") return update();
+        if (k === "layout") {
+          update();
+          $("partition")?.parentElement.scrollIntoView({block:"start"});
+          return;
+        }
         save();
         document.querySelectorAll('[data-k="' + k + '"]').forEach((el) => {
           let chosen = eq(k, options(k)[+el.dataset.j]);
@@ -5319,6 +5534,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             location.reload();
           } else if (confirm("Удалить свои ответы с этого устройства и начать заново?")) {
             s = {};
+            floorHistory.clear();
             routeIndex = -1;
             mode3 = -1;
             showcase = false;
@@ -5768,6 +5984,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     });
 
+    clean();
     if (!shared) i = 9;
     render();
   </script>
